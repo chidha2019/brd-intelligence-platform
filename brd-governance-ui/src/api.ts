@@ -1,7 +1,7 @@
-import { normalizeCanonicalizationResult, adaptWorkflowValidation, adaptSttmMappings, synthesizeDatabricksFindings, adaptWorkflowBundle } from './backendAdapter'
+import { normalizeCanonicalizationResult, adaptWorkflowValidation, adaptSttmMappings, synthesizeDatabricksFindings, adaptWorkflowBundle, adaptLineageGraph } from './backendAdapter'
 export { ApiError } from './errors'
 import { ApiError } from './errors'
-import type { AppSettings, BrdWorkflowSummary, CanonicalizationResult, MappingRow, PipelineDeployment, PipelineDryRunStatus, PipelineGridResponse, ValidationFinding } from './types'
+import type { AppSettings, BrdWorkflowSummary, CanonicalizationResult, LineageGraph, MappingRow, PipelineDeployment, PipelineDryRunStatus, PipelineGridResponse, ValidationFinding } from './types'
 
 export interface WorkflowView {
   workflowId?: string
@@ -10,6 +10,7 @@ export interface WorkflowView {
   canonicalJson?: unknown
   validationJson?: unknown
   sttmJson?: unknown
+  lineageJson?: unknown
   status?: string
   approvedBy?: string
   approvedAt?: string
@@ -137,6 +138,21 @@ export const governanceApi = {
   async getSttm(documentId: string, settings: AppSettings): Promise<MappingRow[]> {
     const sttm = await request<unknown>(`${documentBase(settings, documentId)}/sttm`)
     return adaptSttmMappings(sttm)
+  },
+
+  async generateLineage(documentId: string, settings: AppSettings) {
+    const graph = await request<unknown>(`${documentBase(settings, documentId)}/lineage/generate`, { method: 'POST' })
+    return adaptLineageGraph(graph)
+  },
+
+  async getLineage(documentId: string, settings: AppSettings): Promise<LineageGraph | null> {
+    try {
+      const graph = await request<unknown>(`${documentBase(settings, documentId)}/lineage`)
+      return adaptLineageGraph(graph)
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) return null
+      throw error
+    }
   },
 
   deployPipeline(sttmJson: unknown, settings: AppSettings, mock = false) {

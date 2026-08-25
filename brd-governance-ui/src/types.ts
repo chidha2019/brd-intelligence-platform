@@ -160,10 +160,70 @@ export interface BrdWorkflowSummary {
   hasCanonical: boolean
   hasValidation: boolean
   hasSttm: boolean
+  hasLineage?: boolean
   approvedBy?: string
   approvedAt?: string
   createdAt?: string
   updatedAt?: string
+}
+
+export type LineageLayer = 'business' | 'glossary' | 'physical' | 'transform' | 'quality' | 'product'
+export type LineageGrain = 'concept' | 'table' | 'column'
+
+export interface LineageNode {
+  id: string
+  layer: LineageLayer
+  grain: LineageGrain | string
+  label: string
+  qualifiedName: string
+  status: string
+  owner: string
+  evidence: Record<string, unknown>
+}
+
+export interface LineageEdge {
+  id: string
+  from: string
+  to: string
+  kind: string
+  mappingId?: string | null
+  confidence?: number | null
+  grain: LineageGrain | string
+  source: string
+}
+
+export interface LineageSummary {
+  nodeCount: number
+  edgeCount: number
+  columnEdges: number
+  tableEdges: number
+  missingNodes: number
+  brokenEdges: number
+}
+
+export interface LineageNarrative {
+  nodeId: string
+  title: string
+  detail: string
+}
+
+export interface LineagePath {
+  nodeIds: string[]
+  score: number
+  label: string
+}
+
+export interface LineageGraph {
+  documentId: string
+  workflowId: string
+  status: string
+  generatedAt: string
+  unityCatalogOverlay: boolean
+  nodes: LineageNode[]
+  edges: LineageEdge[]
+  summary: LineageSummary
+  narratives: LineageNarrative[]
+  rankedPaths: LineagePath[]
 }
 
 export interface PipelineGridColumn {

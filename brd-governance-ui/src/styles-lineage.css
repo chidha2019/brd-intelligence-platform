@@ -1,0 +1,420 @@
+.lineage-workbench {
+  display: grid;
+  gap: 14px;
+}
+
+.lineage-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lineage-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lineage-grain {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #314257;
+  border-radius: 10px;
+  background: #101826;
+}
+
+.lineage-grain button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  color: #9aa8bc;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.lineage-grain button.active {
+  color: #dce8f6;
+  background: #1b2a3f;
+}
+
+.lineage-impact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 1px solid #2a384d;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #121b29f5, #0f1724f0);
+}
+
+.lineage-impact-strip span {
+  display: grid;
+  gap: 3px;
+  color: #8fa0b5;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.lineage-impact-strip strong {
+  color: #e4edf8;
+  font-size: 12px;
+}
+
+.lineage-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 14px;
+  min-height: 620px;
+}
+
+.lineage-viewport {
+  overflow: hidden;
+  border: 1px solid #2a384d;
+  border-radius: 14px;
+  background: #0c131d;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lineage-viewport:active {
+  cursor: grabbing;
+}
+
+.lineage-pan {
+  min-width: 1480px;
+  transform-origin: 0 0;
+}
+
+.lineage-drawer {
+  min-height: 620px;
+  padding: 16px;
+  border: 1px solid #2a384d;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #121b29f5, #0f1724f0);
+}
+
+.lineage-empty-wrap {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 28px;
+  border: 1px dashed #334055;
+  border-radius: 14px;
+  background: #0f1723aa;
+}
+
+.lineage-dag-shell {
+  position: relative;
+  min-width: 1480px;
+  min-height: 560px;
+  padding: 12px 10px 22px;
+}
+
+.lineage-dag-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 420px 280px at 8% 16%, #7888ef18, transparent 70%),
+    radial-gradient(ellipse 380px 260px at 92% 18%, #ffd37c14, transparent 72%),
+    radial-gradient(ellipse 520px 320px at 50% 100%, #42d5bf10, transparent 68%);
+}
+
+.lineage-dag-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.lineage-dag-edge-glow {
+  fill: none;
+  stroke: url(#lineageEdge);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.22;
+  filter: url(#lineageGlow);
+}
+
+.lineage-dag-edge {
+  fill: none;
+  stroke: url(#lineageEdge);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 10;
+  animation: lineage-flow 1.4s linear infinite;
+}
+
+.lineage-dag-edge.hot,
+.lineage-dag-edge-glow.hot {
+  stroke: url(#lineageEdgeHot);
+}
+
+.lineage-dag-edge.hot {
+  stroke-width: 2.8;
+  opacity: 1;
+}
+
+.lineage-dag-edges g.is-dimmed {
+  opacity: 0.12;
+}
+
+.lineage-dag-edges g.is-selected {
+  opacity: 1;
+}
+
+@keyframes lineage-flow {
+  to { stroke-dashoffset: -34; }
+}
+
+.lineage-dag-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.lineage-dag-lane {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.lineage-dag-lane-head {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #2a384d;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #121b29f5, #0f1724f0);
+}
+
+.lineage-dag-lane-head span {
+  display: block;
+  color: #9aa8bc;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.lineage-dag-lane-head strong {
+  display: block;
+  font-size: 10px;
+  color: #e2eaf5;
+}
+
+.lineage-dag-lane-icon,
+.lineage-dag-node-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 11px;
+}
+
+.lineage-dag-node-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.lane-icon-business { color: #92a7ff; border-color: #7888ef55; background: #7888ef14; }
+.lane-icon-glossary { color: #c4b5ff; border-color: #8c7dd055; background: #8c7dd014; }
+.lane-icon-physical { color: #dfaa78; border-color: #dfaa7855; background: #dfaa7814; }
+.lane-icon-transform { color: #7ad7ff; border-color: #5bb8e055; background: #5bb8e014; }
+.lane-icon-quality { color: #8febbf; border-color: #57cf9a55; background: #57cf9a14; }
+.lane-icon-product { color: #ffd37c; border-color: #ffd37c55; background: #ffd37c14; }
+
+.lane-business .lineage-dag-lane-head { border-color: #7888ef44; }
+.lane-glossary .lineage-dag-lane-head { border-color: #8c7dd044; }
+.lane-physical .lineage-dag-lane-head { border-color: #dfaa7844; }
+.lane-transform .lineage-dag-lane-head { border-color: #5bb8e044; }
+.lane-quality .lineage-dag-lane-head { border-color: #57cf9a44; }
+.lane-product .lineage-dag-lane-head { border-color: #ffd37c44; }
+
+.lineage-dag-node-stack {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.lineage-dag-empty {
+  min-height: 88px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: #7f8fa3;
+  border: 1px dashed #334055;
+  border-radius: 10px;
+  background: #0f1723aa;
+  font-size: 10px;
+}
+
+.lineage-dag-node {
+  width: 100%;
+  min-height: 88px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  color: #dfe7f2;
+  border: 1px solid #364358;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #141f2ef2, #101925f5);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.lineage-dag-node:hover {
+  border-color: #5a6f8f;
+  transform: translateY(-1px);
+}
+
+.lineage-dag-node.selected {
+  border-color: #73dfcd;
+  box-shadow: 0 0 0 2px #52d7c022, 0 12px 32px #03071055;
+}
+
+.lineage-dag-node.dimmed {
+  opacity: 0.28;
+}
+
+.lineage-dag-node.status-danger {
+  border-color: #fa8b9560;
+}
+
+.lineage-dag-node.status-success {
+  border-color: #57cf9a55;
+}
+
+.lineage-dag-node-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.lineage-dag-node-copy strong,
+.lineage-dag-node-copy span,
+.lineage-dag-node-copy em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineage-dag-node-copy strong {
+  font-size: 10px;
+}
+
+.lineage-dag-node-copy span,
+.lineage-dag-node-copy em {
+  color: var(--muted);
+  font-size: 8px;
+  font-style: normal;
+}
+
+.lineage-dag-node-copy em {
+  color: #82dfc5;
+}
+
+.lineage-dag-node-side {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  color: #79d8bc;
+}
+
+.lineage-inspector {
+  display: grid;
+  gap: 14px;
+}
+
+.lineage-inspector-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lineage-inspector-top strong {
+  font-size: 14px;
+}
+
+.lineage-inspector > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lineage-inspector-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.lineage-inspector-grid > div {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #243246;
+}
+
+.lineage-inspector-grid span {
+  color: #8fa0b5;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.lineage-inspector-grid strong {
+  color: #e4edf8;
+  font-size: 11px;
+  word-break: break-word;
+}
+
+.lineage-inspector-impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.lineage-inspector-impact span {
+  display: grid;
+  gap: 3px;
+  color: #8fa0b5;
+  font-size: 9px;
+}
+
+.lineage-inspector-impact strong {
+  color: #dce5f1;
+  font-size: 12px;
+}
+
+@media (max-width: 1200px) {
+  .lineage-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .lineage-toolbar {
+    flex-direction: column;
+  }
+
+  .lineage-dag-grid {
+    grid-template-columns: repeat(3, minmax(210px, 1fr));
+  }
+}

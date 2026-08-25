@@ -1,5 +1,5 @@
 import { ApiError } from './errors'
-import type { CanonicalArtifact, CanonicalizationResult, MappingRow, ValidationFinding } from './types'
+import type { CanonicalArtifact, CanonicalizationResult, LineageEdge, LineageGraph, LineageLayer, LineageNode, MappingRow, ValidationFinding } from './types'
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null
@@ -379,6 +379,87 @@ export function synthesizeDatabricksFindings(
   return [...existing, ...synthesized]
 }
 
+export function adaptLineageGraph(raw: unknown): LineageGraph {
+  const data = asRecord(raw) ?? {}
+  const nodes: LineageNode[] = asArray(data.nodes).map((item, index) => {
+    const node = asRecord(item) ?? {}
+    const layer = stringValue(node.layer, 'physical') as LineageLayer
+    return {
+      id: stringValue(node.id, `node-${index + 1}`),
+      layer: ['business', 'glossary', 'physical', 'transform', 'quality', 'product'].includes(layer) ? layer : 'physical',
+      grain: stringValue(node.grain, 'table'),
+      label: stringValue(node.label, `Node ${index + 1}`),
+      qualifiedName: stringValue(node.qualifiedName, stringValue(node.label)),
+      status: stringValue(node.status, 'READY'),
+      owner: stringValue(node.owner, 'Governance Admin'),
+      evidence: asRecord(node.evidence) ?? {},
+    }
+  })
+  const edges: LineageEdge[] = asArray(data.edges).map((item, index) => {
+    const edge = asRecord(item) ?? {}
+    return {
+      id: stringValue(edge.id, `edge-${index + 1}`),
+      from: stringValue(edge.from),
+      to: stringValue(edge.to),
+      kind: stringValue(edge.kind, 'mapsTo'),
+      mappingId: stringValue(edge.mappingId) || null,
+      confidence: Number(edge.confidence ?? 1),
+      grain: stringValue(edge.grain, 'table'),
+      source: stringValue(edge.source, 'canonical'),
+    }
+  })
+  const summary = asRecord(data.summary) ?? {}
+  const narratives = asArray(data.narratives).map((item) => {
+    const narrative = asRecord(item) ?? {}
+    return {
+      nodeId: stringValue(narrative.nodeId),
+      title: stringValue(narrative.title),
+      detail: stringValue(narrative.detail),
+    }
+  })
+  const rankedPaths = asArray(data.rankedPaths).map((item) => {
+    const path = asRecord(item) ?? {}
+    return {
+      nodeIds: Array.isArray(path.nodeIds) ? path.nodeIds.map((id) => String(id)) : [],
+      score: Number(path.score ?? 0),
+      label: stringValue(path.label),
+    }
+  })
+  const ids = new Set(nodes.map((node) => node.id))
+  let columnEdges = 0
+  let tableEdges = 0
+  let brokenEdges = 0
+  let missingNodes = 0
+  for (const node of nodes) {
+    if (node.status.toUpperCase() === 'MISSING' || node.status.toUpperCase() === 'BROKEN') missingNodes += 1
+  }
+  for (const edge of edges) {
+    if (String(edge.grain).toLowerCase() === 'column') columnEdges += 1
+    else tableEdges += 1
+    if (!ids.has(edge.from) || !ids.has(edge.to)) brokenEdges += 1
+  }
+
+  return {
+    documentId: stringValue(data.documentId),
+    workflowId: stringValue(data.workflowId),
+    status: stringValue(data.status, 'ASSEMBLED'),
+    generatedAt: stringValue(data.generatedAt, new Date().toISOString()),
+    unityCatalogOverlay: Boolean(data.unityCatalogOverlay),
+    nodes,
+    edges,
+    summary: {
+      nodeCount: Number(summary.nodeCount ?? nodes.length),
+      edgeCount: Number(summary.edgeCount ?? edges.length),
+      columnEdges: Number(summary.columnEdges ?? columnEdges),
+      tableEdges: Number(summary.tableEdges ?? tableEdges),
+      missingNodes: Number(summary.missingNodes ?? missingNodes),
+      brokenEdges: Number(summary.brokenEdges ?? brokenEdges),
+    },
+    narratives,
+    rankedPaths,
+  }
+}
+
 export function adaptSttmMappings(raw: unknown): MappingRow[] {
   const data = asRecord(raw)
   if (!data) return []
@@ -414,6 +495,7 @@ export function adaptWorkflowBundle(workflow: {
   canonicalJson?: unknown
   validationJson?: unknown
   sttmJson?: unknown
+  lineageJson?: unknown
 }) {
   const canonicalRaw = normalizeCanonicalizationResult(
     workflow.canonicalJson ?? { status: 'SEALED', artifact: {} },
@@ -434,6 +516,7 @@ export function adaptWorkflowBundle(workflow: {
     status.includes('STTM') ? 'sttm' as const
       : status.includes('VALIDATION') || status.includes('APPROVED') ? 'validation' as const
         : 'canonical' as const
+  const lineageGraph = workflow.lineageJson ? adaptLineageGraph(workflow.lineageJson) : null
 
-  return { canonical, findings, mappings, workflowStatus: status, nextScreen, sttmJson: workflow.sttmJson ?? null }
+  return { canonical, findings, mappings, workflowStatus: status, nextScreen, sttmJson: workflow.sttmJson ?? null, lineageGraph }
 }

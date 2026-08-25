@@ -9,7 +9,9 @@ import { Lineage, MappingStudio, PipelineCanvas } from './pages/Engineering'
 import { Approvals, Gaps, Validation } from './pages/Governance'
 import { Overview } from './pages/Overview'
 import { CanonicalStudio, Intake } from './pages/Specification'
-import type { Activity, AppMode, AppSettings, Approval, BrdWorkflowSummary, CanonicalizationResult, MappingRow, PipelineRunState, Screen, Tone, ValidationFinding } from './types'
+import { ApiError } from './errors'
+import { buildLineageGraph } from './lineageGraph'
+import type { Activity, AppMode, AppSettings, Approval, BrdWorkflowSummary, CanonicalizationResult, LineageGraph, MappingRow, PipelineRunState, Screen, Tone, ValidationFinding } from './types'
 
 const defaultSettings: AppSettings = {
   mode: import.meta.env.VITE_DEFAULT_MODE === 'demo' ? 'demo' : 'live',
@@ -60,6 +62,13 @@ export default function App() {
   const [generatingSttm, setGeneratingSttm] = useState(false)
   const [sttmConfirmOpen, setSttmConfirmOpen] = useState(false)
   const [toast, setToast] = useState<{ message: string; tone: Tone } | null>(null)
+  const [lineageGraph, setLineageGraph] = useState<LineageGraph | null>(() => {
+    const snapshot = createAppSnapshot(storedSettings().mode)
+    return storedSettings().mode === 'demo'
+      ? buildLineageGraph({ canonical: snapshot.canonical, mappings: snapshot.mappings, findings: snapshot.findings })
+      : null
+  })
+  const [generatingLineage, setGeneratingLineage] = useState(false)
 
   const documentId = canonical.artifact.artifact.documentId
 
@@ -78,6 +87,21 @@ export default function App() {
 
     void refreshBrds()
   }, [settings.mode, settings.brdApiBase])
+
+  useEffect(() => {
+    if (settings.mode !== 'live' || screen !== 'lineage' || !documentId) return
+    let cancelled = false
+    governanceApi.getLineage(documentId, settings)
+      .then((graph) => {
+        if (!cancelled && graph) setLineageGraph(graph)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        if (error instanceof ApiError && error.status === 404) return
+        notify(error instanceof Error ? error.message : 'Unable to load stored lineage.', 'warning')
+      })
+    return () => { cancelled = true }
+  }, [screen, documentId, settings.mode, settings.brdApiBase])
 
   useEffect(() => {
     if (settings.mode === 'live' && screen === 'overview') {
@@ -104,6 +128,9 @@ export default function App() {
       setCanonical(snapshot.canonical)
       setFindings(snapshot.findings)
       setMappings(snapshot.mappings)
+      setSttmJson(null)
+      setPipelineRun(null)
+      setLineageGraph(buildLineageGraph({ canonical: snapshot.canonical, mappings: snapshot.mappings, findings: snapshot.findings }))
       setWorkflowStatus('STTM_GENERATED')
       setScreen(selectedDocumentId.includes('payments') ? 'validation' : 'sttm')
       addActivity('Demo BRD selected', `${selectedDocumentId} · Demo workflow restored`, 'info')
@@ -118,10 +145,11 @@ export default function App() {
       setFindings(loaded.findings)
       setMappings(loaded.mappings)
       setSttmJson(loaded.sttmJson)
+      setLineageGraph(loaded.lineageGraph)
       setWorkflowStatus(loaded.workflowStatus)
       setScreen(loaded.nextScreen)
-      addActivity('BRD selected', `${loaded.canonical.artifact.document.filename || selectedDocumentId} · Workflow restored from database`, 'success')
-      notify(`Loaded ${loaded.canonical.artifact.document.filename || 'BRD'} · ${loaded.workflowStatus}`, 'success')
+      addActivity('BRD selected', `${loaded.canonical.artifact.document?.filename || selectedDocumentId} · Workflow restored from database`, 'success')
+      notify(`Loaded ${loaded.canonical.artifact.document?.filename || 'BRD'} · ${loaded.workflowStatus}`, 'success')
     } catch (error) {
       notify(error instanceof Error ? error.message : 'Unable to load the selected BRD.', 'danger')
     } finally {
@@ -152,6 +180,9 @@ export default function App() {
     setMappings(snapshot.mappings)
     setSttmJson(null)
     setPipelineRun(null)
+    setLineageGraph(mode === 'demo'
+      ? buildLineageGraph({ canonical: snapshot.canonical, mappings: snapshot.mappings, findings: snapshot.findings })
+      : null)
     setWorkflowStatus('')
     notify(mode === 'demo' ? 'Demo mode enabled. All screens use complete local example data.' : 'Live backend enabled. Upload a BRD to load data from port 8088.', mode === 'demo' ? 'info' : 'success')
   }
@@ -168,6 +199,7 @@ export default function App() {
       if (settings.mode === 'demo') {
         await new Promise((resolve) => window.setTimeout(resolve, 1200))
         setCanonical({ ...demoCanonical, artifact: { ...demoCanonical.artifact, document: { ...demoCanonical.artifact.document, filename: file.name } } })
+        setLineageGraph(buildLineageGraph({ canonical: { ...demoCanonical, artifact: { ...demoCanonical.artifact, document: { ...demoCanonical.artifact.document, filename: file.name } } }, mappings, findings }))
         setWorkflowStatus('CANONICAL_READY')
         addActivity('BRD canonicalized and sealed', `${file.name} · Canonical specification ready`, 'success')
         notify('BRD successfully canonicalized and sealed. Review the extracted specification.', 'success')
@@ -176,6 +208,8 @@ export default function App() {
         setCanonical(result)
         setFindings([])
         setMappings([])
+        setSttmJson(null)
+        setLineageGraph(null)
         setWorkflowStatus(result.status === 'SEALED' ? 'CANONICAL_READY' : 'QUARANTINED')
         if (result.reused) {
           addActivity('Existing canonical loaded', `${file.name} · Stored specification reused`, 'success')
@@ -217,6 +251,7 @@ export default function App() {
           canonical.artifact.sourceDatasets,
         )
         setWorkflowStatus(String(workflow.status || 'VALIDATION_COMPLETED'))
+        setLineageGraph(null)
         if (liveFindings.length > 0) {
           setFindings(liveFindings)
         } else {
@@ -255,6 +290,7 @@ export default function App() {
       if (settings.mode === 'demo') {
         await new Promise((resolve) => window.setTimeout(resolve, 1100))
         setMappings(createAppSnapshot('demo').mappings)
+        setLineageGraph(buildLineageGraph({ canonical, mappings: createAppSnapshot('demo').mappings, findings, pipelineRun }))
         setWorkflowStatus('STTM_GENERATED')
         addActivity(regenerate ? 'STTM regenerated' : 'STTM generated', `${documentId || 'demo'} · Source-to-target mappings ready`, 'success')
         notify(regenerate ? 'STTM regenerated successfully.' : 'STTM generated successfully.', 'success')
@@ -268,6 +304,7 @@ export default function App() {
         setWorkflowStatus(String(workflow.status || 'STTM_GENERATED'))
         setMappings(liveMappings)
         setSttmJson(workflow.sttmJson ?? null)
+        setLineageGraph(null)
         if (liveMappings.length === 0) {
           notify('STTM generation completed but no mapping rows were returned.', 'warning')
         } else if (workflow.reused && !regenerate) {
@@ -306,6 +343,34 @@ export default function App() {
     void runGenerateSttm(true)
   }
 
+  async function runGenerateLineage() {
+    setGeneratingLineage(true)
+    try {
+      if (settings.mode === 'demo') {
+        const graph = buildLineageGraph({ canonical, mappings, sttmJson, pipelineRun, findings })
+        setLineageGraph(graph)
+        addActivity('Lineage graph assembled', `${documentId || 'demo'} · ${graph.summary.nodeCount} nodes · ${graph.summary.edgeCount} edges`, 'success')
+        notify('Demo lineage graph assembled from the sealed BRD and STTM mappings.', 'success')
+        return
+      }
+      if (!documentId) {
+        notify('Upload and canonicalize a BRD before running the lineage agent.', 'warning')
+        return
+      }
+      notify('Calling Data Lineage Agent to assemble the enterprise graph…', 'info')
+      const graph = await governanceApi.generateLineage(documentId, settings)
+      setLineageGraph(graph)
+      addActivity('Lineage agent completed', `${documentId} · ${graph.summary.nodeCount} nodes · ${graph.summary.edgeCount} edges`, 'success')
+      notify(graph.unityCatalogOverlay
+        ? 'Lineage graph generated with Unity Catalog overlay and saved.'
+        : 'Lineage graph generated from BRD, Collibra, and STTM evidence and saved.', 'success')
+    } catch (error) {
+      notify(error instanceof Error ? error.message : 'Lineage generation failed.', 'danger')
+    } finally {
+      setGeneratingLineage(false)
+    }
+  }
+
   async function decision(id: string, outcome: 'Approved' | 'Rejected') {
     try {
       if (settings.mode === 'live' && outcome === 'Approved' && documentId) {
@@ -333,7 +398,7 @@ export default function App() {
     {screen === 'approvals' && <Approvals approvals={approvals} onDecision={decision} />}
     {screen === 'sttm' && <MappingStudio mappings={mappings} generating={generatingSttm} workflowStatus={workflowStatus} hasPersistedSttm={hasPersistedSttm()} onGenerate={generateSttm} onRegenerate={regenerateSttm} navigate={setScreen} />}
     {screen === 'pipeline' && <PipelineCanvas mode={settings.mode} settings={settings} canonical={canonical} sttmJson={sttmJson} mappings={mappings} workflowStatus={workflowStatus} pipelineRun={pipelineRun} onPipelineRun={setPipelineRun} navigate={setScreen} notify={notify} onActivity={addActivity} />}
-    {screen === 'lineage' && <Lineage canonical={canonical} />}
+    {screen === 'lineage' && <Lineage mode={settings.mode} canonical={canonical} mappings={mappings} sttmJson={sttmJson} pipelineRun={pipelineRun} findings={findings} graph={lineageGraph} generating={generatingLineage} onGenerate={runGenerateLineage} />}
     {screen === 'audit' && <AuditTrail activity={activity} canonical={canonical} mode={settings.mode} />}
     {screen === 'settings' && <Settings settings={settings} onSave={updateSettings} notify={notify} />}
     {toast && <Toast message={toast.message} tone={toast.tone} dismiss={() => setToast(null)} />}

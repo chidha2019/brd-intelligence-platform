@@ -97,6 +97,7 @@ const demoBrds: BrdWorkflowSummary[] = [
     hasCanonical: true,
     hasValidation: true,
     hasSttm: true,
+    hasLineage: true,
     approvedBy: 'Marcus Chen',
     updatedAt: new Date().toISOString(),
     createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
@@ -250,6 +251,7 @@ export function Overview({
                     <span className={item.hasCanonical ? 'done' : ''}>Canonical</span>
                     <span className={item.hasValidation ? 'done' : ''}>Validation</span>
                     <span className={item.hasSttm ? 'done' : ''}>STTM</span>
+                    <span className={item.hasLineage ? 'done' : ''}>Lineage</span>
                   </div>
                   <div className="brd-card-footer">
                     <div className="brd-progress"><Progress value={progress} tone={progress >= 85 ? 'success' : 'info'} /><strong>{progress}%</strong></div>

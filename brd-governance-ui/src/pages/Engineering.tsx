@@ -4,7 +4,6 @@ import {
   ArrowRight,
   AlertCircle,
   CheckCircle2,
-  ChevronRight,
   Code2,
   Database,
   Download,
@@ -23,10 +22,11 @@ import {
 } from 'lucide-react'
 import { governanceApi } from '../api'
 import { PipelineDag, PipelineNodeDetail } from '../components/PipelineDag'
+import { LineageWorkbench } from '../components/LineageCanvas'
 import { demoPipelineGrid } from '../mock'
 import { buildPipelineDag } from '../pipelineDag'
-import type { AppMode, AppSettings, CanonicalizationResult, MappingRow, PipelineGridResponse, PipelineRunState, Screen, Tone } from '../types'
-import { Badge, Button, Donut, EmptyState, MetricCard, PageHeader, Panel, Progress, statusTone } from '../components/UI'
+import type { AppMode, AppSettings, CanonicalizationResult, LineageGraph, MappingRow, PipelineGridResponse, PipelineRunState, Screen, Tone, ValidationFinding } from '../types'
+import { Badge, Button, Donut, EmptyState, MetricCard, PageHeader, Panel, statusTone } from '../components/UI'
 
 type DryRunPhase = 'idle' | 'validating' | 'passed' | 'failed'
 
@@ -598,25 +598,47 @@ export function PipelineCanvas({
   )
 }
 
-export function Lineage({ canonical }: { canonical: CanonicalizationResult }) {
-  const [selected, setSelected] = useState('Customer Identifier')
-  const concepts = useMemo(() => canonical.artifact.businessTermCandidates.slice(0, 9), [canonical])
+export function Lineage({
+  mode,
+  canonical,
+  mappings,
+  sttmJson,
+  pipelineRun,
+  findings,
+  graph,
+  generating,
+  onGenerate,
+}: {
+  mode: AppMode
+  canonical: CanonicalizationResult
+  mappings: MappingRow[]
+  sttmJson: unknown
+  pipelineRun: PipelineRunState | null
+  findings: ValidationFinding[]
+  graph: LineageGraph | null
+  generating: boolean
+  onGenerate: () => void
+}) {
+  const live = mode === 'live'
+  const overlay = graph?.unityCatalogOverlay
+  const nodeCount = graph?.summary.nodeCount || 0
+  const title = canonical.artifact.document?.title || 'Sealed BRD'
 
   return (
-    <div className="page-stack"><PageHeader eyebrow="ENGINEERING / GOVERNED LINEAGE" title="Requirement-to-product lineage" description="Trace an approved business concept from the BRD through source data, transformations, quality checks, and its final product." action={<Badge tone="success">END-TO-END EVIDENCE CAPTURED</Badge>} />
-
-      <div className="lineage-concepts"><span>TRACE A CONCEPT</span>{concepts.map((concept) => <button type="button" className={selected === concept.name ? 'active' : ''} key={concept.candidateId || concept.name} onClick={() => setSelected(concept.name)}>{concept.name}</button>)}</div>
-
-      <Panel className="lineage-main"><div className="lineage-heading"><GitBranch size={20} /><div><strong>{selected}</strong><span>Business meaning → physical metadata → quality evidence → published data product</span></div></div><div className="lineage-journey">{[
-        { eyebrow: 'BUSINESS REQUIREMENT', title: 'Customer identity', detail: 'BR-001 · Customer 360 BRD', className: 'concept' },
-        { eyebrow: 'GOVERNED CONCEPT', title: selected, detail: 'Approved Collibra term', className: 'governed' },
-        { eyebrow: 'PHYSICAL SOURCE', title: 'core_customer.cust_id', detail: 'customer360_demo.bronze', className: 'physical' },
-        { eyebrow: 'TRANSFORM', title: 'TRIM · CAST STRING', detail: 'STTM mapping MAP-001', className: 'transform' },
-        { eyebrow: 'QUALITY CONTROL', title: 'Identifier completeness', detail: 'DQ-001 · 99.98% pass', className: 'quality' },
-        { eyebrow: 'GOLD PRODUCT', title: 'customer_360.customer_id', detail: 'Approved Customer 360', className: 'product' },
-      ].map((node, index) => <div key={node.eyebrow} className="lineage-stop"><article className={`lineage-node lineage-${node.className}`}><span>{node.eyebrow}</span><strong>{node.title}</strong><p>{node.detail}</p></article>{index < 5 && <ChevronRight size={18} />}</div>)}</div></Panel>
-
-      <div className="lineage-evidence-grid"><Panel title="Governance evidence"><div className="evidence-item"><span>Business owner</span><strong>Retail Banking Governance</strong></div><div className="evidence-item"><span>Classification</span><Badge tone="warning">CONFIDENTIAL</Badge></div><div className="evidence-item"><span>Glossary status</span><Badge tone="success">APPROVED</Badge></div><div className="evidence-item"><span>Artifact version</span><code>{canonical.artifact.artifact.artifactVersion}</code></div></Panel><Panel title="Data quality evidence"><Progress value={99} tone="success" label="Completeness" /><Progress value={100} tone="info" label="Uniqueness" /><Progress value={98} tone="purple" label="Referential integrity" /><Progress value={100} tone="success" label="Freshness" /></Panel><Panel title="Operational evidence"><div className="evidence-item"><span>Catalog</span><strong>customer360_demo</strong></div><div className="evidence-item"><span>Pipeline framework</span><strong>Lakeflow</strong></div><div className="evidence-item"><span>Execution control</span><Badge tone="success">SPRING BOOT</Badge></div><div className="evidence-item"><span>Last validated</span><strong>2 minutes ago</strong></div></Panel></div>
+    <div className="page-stack">
+      <PageHeader
+        eyebrow="ENGINEERING / DATA LINEAGE AGENT"
+        title="Enterprise lineage canvas"
+        description={`${title} · ${mappings.length} STTM mappings · ${findings.length} catalog findings${sttmJson ? ' · stored STTM artifact' : ''}. Trace requirements through Collibra, Unity Catalog, transforms, quality, and gold.`}
+        action={<Badge tone={nodeCount > 0 ? 'success' : 'neutral'}>{live ? (overlay ? 'LIVE · UNITY CATALOG' : 'LIVE · DETERMINISTIC') : 'DEMO GRAPH'}</Badge>}
+      />
+      <LineageWorkbench
+        graph={graph}
+        pipelineRun={pipelineRun}
+        live={live}
+        generating={generating}
+        onGenerate={onGenerate}
+      />
     </div>
   )
 }
