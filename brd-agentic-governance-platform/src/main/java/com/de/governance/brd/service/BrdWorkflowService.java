@@ -306,6 +306,7 @@ public class BrdWorkflowService {
         entity.getCanonicalJson() != null && !entity.getCanonicalJson().isNull(),
         entity.getValidationJson() != null && !entity.getValidationJson().isNull(),
         entity.getSttmJson() != null && !entity.getSttmJson().isNull(),
+        entity.getLineageJson() != null && !entity.getLineageJson().isNull(),
         entity.getApprovedBy(),
         entity.getApprovedAt(),
         entity.getCreatedAt(),
@@ -411,12 +412,14 @@ public class BrdWorkflowService {
   private WorkflowView toView(BrdWorkflowEntity entity, boolean reused) {
     return new WorkflowView(entity.getWorkflowId(), entity.getDocumentId(), entity.getFileName(),
         entity.getCanonicalJson(), entity.getValidationJson(), entity.getSttmJson(),
+        entity.getLineageJson(),
         entity.getStatus(), entity.getApprovedBy(), entity.getApprovedAt(), entity.getCreatedAt(),
         entity.getUpdatedAt(), reused);
   }
 
   public record WorkflowView(UUID workflowId, UUID documentId, String fileName,
                              JsonNode canonicalJson, JsonNode validationJson, JsonNode sttmJson,
+                             JsonNode lineageJson,
                              BrdWorkflowStatus status, String approvedBy, Instant approvedAt,
                              Instant createdAt, Instant updatedAt, boolean reused) {
 
@@ -425,6 +428,7 @@ public class BrdWorkflowService {
   public record BrdWorkflowSummary(UUID documentId, UUID workflowId, String fileName,
                                    String documentTitle, BrdWorkflowStatus status,
                                    boolean hasCanonical, boolean hasValidation, boolean hasSttm,
+                                   boolean hasLineage,
                                    String approvedBy, Instant approvedAt, Instant createdAt,
                                    Instant updatedAt) {
 

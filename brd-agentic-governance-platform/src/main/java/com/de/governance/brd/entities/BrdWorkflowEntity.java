@@ -52,6 +52,10 @@ public class BrdWorkflowEntity {
   @Column(name = "sttm_json", columnDefinition = "jsonb")
   private JsonNode sttmJson;
 
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "lineage_json", columnDefinition = "jsonb")
+  private JsonNode lineageJson;
+
   @Enumerated(EnumType.STRING)
   @Column(name = "status", nullable = false, length = 50)
   private BrdWorkflowStatus status;

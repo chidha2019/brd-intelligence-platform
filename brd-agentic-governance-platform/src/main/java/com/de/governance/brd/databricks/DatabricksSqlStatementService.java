@@ -67,6 +67,23 @@ public class DatabricksSqlStatementService {
     return parseStatementResponse(targetCoordinatesFromPipeline.qualifiedTable(), response.body());
   }
 
+  public List<Map<String, Object>> executeQuery(String sqlQuery) throws Exception {
+    Map<String, Object> payload = Map.of("warehouse_id", warehouseId, "statement", sqlQuery,
+        "wait_timeout", "30s", "disposition", "INLINE");
+
+    HttpRequest request = HttpRequest.newBuilder()
+        .uri(URI.create(apiUrl("/api/2.0/sql/statements")))
+        .header("Authorization", "Bearer " + databricksToken)
+        .header("Content-Type", "application/json")
+        .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(payload))).build();
+
+    HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException("SQL Execution Error: " + response.body());
+    }
+    return parseRows(response.body());
+  }
+
   private TableGridResponse parseStatementResponse(String tableName, String responseBody)
       throws Exception {
 
@@ -101,6 +118,26 @@ public class DatabricksSqlStatementService {
 
     return TableGridResponse.builder().qualifiedTable(tableName).totalRows(rows.size())
         .columns(columns).rows(rows).build();
+  }
+
+  private List<Map<String, Object>> parseRows(String responseBody) throws Exception {
+    JsonNode root = mapper.readTree(responseBody);
+    JsonNode schemaColumns = root.path("manifest").path("schema").path("columns");
+    JsonNode dataArray = root.path("result").path("data_array");
+    List<String> columnNames = new ArrayList<>();
+    for (JsonNode col : schemaColumns) {
+      columnNames.add(col.path("name").asText());
+    }
+    List<Map<String, Object>> rows = new ArrayList<>();
+    for (JsonNode rowNode : dataArray) {
+      Map<String, Object> rowMap = new LinkedHashMap<>();
+      for (int i = 0; i < columnNames.size(); i++) {
+        JsonNode cell = rowNode.get(i);
+        rowMap.put(columnNames.get(i), cell == null || cell.isNull() ? null : cell.asText());
+      }
+      rows.add(rowMap);
+    }
+    return rows;
   }
 
   private String formatHeaderName(String fieldName) {

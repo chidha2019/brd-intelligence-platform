@@ -44,6 +44,8 @@ public interface BrdWorkflowRepository extends JpaRepository<BrdWorkflowEntity, 
       
           workflow.sttmJson = NULL,
       
+          workflow.lineageJson = NULL,
+      
           workflow.approvedBy = NULL,
       
           workflow.approvedAt = NULL,

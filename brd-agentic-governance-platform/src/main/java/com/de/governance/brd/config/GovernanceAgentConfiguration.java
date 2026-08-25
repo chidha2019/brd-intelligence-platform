@@ -3,6 +3,7 @@ package com.de.governance.brd.config;
 
 import com.de.governance.brd.agent.CollibraSemanticMatchingAgent;
 import com.de.governance.brd.agent.DatabricksPipelineAgent;
+import com.de.governance.brd.agent.DataLineageAgent;
 import com.de.governance.brd.agent.GovernanceValidationAgent;
 import com.de.governance.brd.agent.SttmGenerationAgent;
 import com.de.governance.brd.semantic.CollibraBatchValidationTool;
@@ -43,5 +44,10 @@ public class GovernanceAgentConfiguration {
   @Bean
   public DatabricksPipelineAgent databricksPipelineAgent(ChatModel chatModel) {
     return AiServices.builder(DatabricksPipelineAgent.class).chatModel(chatModel).build();
+  }
+
+  @Bean
+  public DataLineageAgent dataLineageAgent(ChatModel chatModel) {
+    return AiServices.builder(DataLineageAgent.class).chatModel(chatModel).build();
   }
 }
