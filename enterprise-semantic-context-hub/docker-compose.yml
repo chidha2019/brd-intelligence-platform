@@ -1,0 +1,129 @@
+name: enterprise-semantic-hub
+
+x-runtime-environment: &runtime-environment
+  APP_ENV: ${APP_ENV:-development}
+  AUTH_MODE: ${AUTH_MODE:-dev}
+  SYNC_EXECUTOR: ${SYNC_EXECUTOR:-celery}
+  DATABASE_URL: postgresql://semantic_application:${SEMANTIC_APP_PASSWORD:?Set SEMANTIC_APP_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-semantic_context_hub}
+  CELERY_BROKER_URL: redis://redis:6379/0
+  CELERY_RESULT_BACKEND: redis://redis:6379/1
+  DEV_TENANT_ID: ${DEV_TENANT_ID:-11111111-1111-4111-8111-111111111111}
+  DEV_ENVIRONMENT_ID: ${DEV_ENVIRONMENT_ID:-22222222-2222-4222-8222-222222222222}
+  DEV_ACTOR_ID: ${DEV_ACTOR_ID:-local-governance-admin}
+  ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+  JWT_ISSUER: ${JWT_ISSUER:-}
+  JWT_AUDIENCE: ${JWT_AUDIENCE:-enterprise-semantic-hub}
+  JWT_JWKS_URI: ${JWT_JWKS_URI:-}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-disabled}
+  EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://host.docker.internal:11434}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+  COLLIBRA_API_TOKEN: ${COLLIBRA_API_TOKEN:-}
+  DATABRICKS_TOKEN: ${DATABRICKS_TOKEN:-}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-semantic_context_hub}
+      POSTGRES_USER: ${POSTGRES_USER:-semantic_hub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      SEMANTIC_APP_PASSWORD: ${SEMANTIC_APP_PASSWORD:?Set SEMANTIC_APP_PASSWORD in .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - semantic-postgres-data:/var/lib/postgresql/data
+      - ./database/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./database/002_bootstrap.sql:/docker-entrypoint-initdb.d/002_bootstrap.sql:ro
+      - ./database/003_runtime_role.sh:/docker-entrypoint-initdb.d/003_runtime_role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment: *runtime-environment
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8098}:8098"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8098/api/v1/health/live')"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - semantic-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment: *runtime-environment
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      - celery
+      - --app
+      - app.workers.celery_app:celery_app
+      - worker
+      - --loglevel=INFO
+      - --concurrency=2
+      - --queues=semantic_sync
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_TENANT_ID: ${DEV_TENANT_ID:-11111111-1111-4111-8111-111111111111}
+        VITE_ENVIRONMENT_ID: ${DEV_ENVIRONMENT_ID:-22222222-2222-4222-8222-222222222222}
+        VITE_ACTOR_ID: ${DEV_ACTOR_ID:-local-governance-admin}
+    ports:
+      - "${UI_PORT:-5173}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    profiles: ["observability"]
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - api
+
+volumes:
+  semantic-postgres-data:
+  semantic-redis-data:

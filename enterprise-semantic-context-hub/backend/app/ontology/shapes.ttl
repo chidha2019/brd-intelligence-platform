@@ -1,0 +1,70 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sem: <https://enterprise.example.invalid/ontology/semantic-hub#> .
+
+sem:BusinessTermShape
+    a sh:NodeShape ;
+    sh:targetClass sem:BusinessTerm ;
+    sh:property [
+        sh:path sem:canonicalName ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "A governed business term must have an authoritative canonical name." ;
+    ] ;
+    sh:property [
+        sh:path sem:governanceDomain ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "A governed business term must belong to an authoritative domain." ;
+    ] ;
+    sh:property [
+        sh:path sem:sourceApprovalStatus ;
+        sh:minCount 1 ;
+        sh:in ( "APPROVED" ) ;
+        sh:message "Business terms must be approved by their authoritative source." ;
+    ] .
+
+sem:TechnicalColumnShape
+    a sh:NodeShape ;
+    sh:targetClass sem:TechnicalColumn ;
+    sh:property [
+        sh:path sem:canonicalName ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Technical columns must preserve an authoritative column name." ;
+    ] ;
+    sh:property [
+        sh:path sem:qualifiedName ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^.]+\\.[^.]+\\.[^.]+\\.[^.]+$" ;
+        sh:message "Technical columns require an exact catalog.schema.table.column identity." ;
+    ] ;
+    sh:property [
+        sh:path sem:dataType ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Technical columns require an authoritative physical datatype." ;
+    ] ;
+    sh:property [
+        sh:path sem:governanceDomain ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Technical columns must be assigned to an approved governance domain." ;
+    ] .
+
+sem:TechnicalDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass sem:TechnicalDataset ;
+    sh:property [
+        sh:path sem:qualifiedName ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^.]+\\.[^.]+\\.[^.]+$" ;
+        sh:message "Technical datasets require an exact catalog.schema.table identity." ;
+    ] .
+
