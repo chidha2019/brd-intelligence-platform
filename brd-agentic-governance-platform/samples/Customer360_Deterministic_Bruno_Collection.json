@@ -1,0 +1,71 @@
+{
+  "name": "Customer 360 Deterministic BRD Canonicalization",
+  "version": "1.0.0",
+  "variables": {
+    "baseUrl": "http://localhost:8088",
+    "workflowId": "11111111-1111-1111-1111-111111111111",
+    "documentId": ""
+  },
+  "requests": [
+    {
+      "name": "01 - Health",
+      "method": "GET",
+      "url": "{{baseUrl}}/actuator/health"
+    },
+    {
+      "name": "02 - Canonical JSON Schema",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/brd/schema"
+    },
+    {
+      "name": "03 - Preview BRD Sections",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/brd/documents/sections/preview",
+      "body": {
+        "mode": "multipartForm",
+        "multipartForm": [
+          {
+            "name": "file",
+            "type": "file",
+            "value": "samples/Customer360_Business_Requirements_Document.docx"
+          }
+        ]
+      }
+    },
+    {
+      "name": "04 - Canonicalize Word BRD",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/brd/documents/canonicalize",
+      "body": {
+        "mode": "multipartForm",
+        "multipartForm": [
+          {
+            "name": "file",
+            "type": "file",
+            "value": "samples/Customer360_Business_Requirements_Document.docx"
+          },
+          {
+            "name": "workflowId",
+            "type": "text",
+            "value": "{{workflowId}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "05 - Get Canonical Artifact",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/brd/documents/{{documentId}}/canonical"
+    },
+    {
+      "name": "06 - Collibra Semantic Handoff",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/brd/documents/{{documentId}}/semantic-validation-request"
+    },
+    {
+      "name": "07 - Databricks Metadata Handoff",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/brd/documents/{{documentId}}/metadata-validation-request"
+    }
+  ]
+}

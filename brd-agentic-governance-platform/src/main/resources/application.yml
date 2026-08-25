@@ -1,0 +1,125 @@
+server:
+  port: ${SERVER_PORT:8088}
+  shutdown: graceful
+
+spring:
+  flyway:
+    enabled: true
+    schemas: governance
+    default-schema: governance
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/governance_semantic}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: governance-semantic-pool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+    jpa:
+      open-in-view: false
+      hibernate:
+        ddl-auto: validate
+      properties:
+        hibernate:
+          default_schema: governance
+          format_sql: true
+  cache-names:
+    - collibraAssets
+    - databricksTableSchemas
+  cache:
+    type: simple
+  application:
+    name: deterministic-brd-canonical-agent
+  servlet:
+    multipart:
+      max-file-size: ${BRD_MAX_FILE_SIZE:15MB}
+      max-request-size: ${BRD_MAX_REQUEST_SIZE:16MB}
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      order-map-entries-by-keys: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+
+governance:
+  brd:
+    schema-version: 1.0.0
+    artifact-version: CANONICAL-1.0
+    max-document-bytes: 15728640
+    max-document-characters: 1000000
+    max-sections: 250
+    max-table-rows: 20000
+    require-source-systems: true
+    require-business-entities: true
+    require-business-requirements: true
+    require-business-rules: true
+    require-data-quality-rules: true
+
+logging:
+  level:
+    dev.langchain4j: DEBUG
+    com.de.governance.brd: INFO
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: gpt-4o-mini # Fast, cost-effective, and excellent for tool calling (or use gpt-4o)
+      temperature: 0.0
+      response-format: json_object
+      log-requests: true
+      log-responses: true
+databricks:
+  sql-warehouse-id: ${SQL_WAREHOUSE_ID}
+  user-email: cnaidu@dataeconomy.ai
+  workspace:
+    url: https://dbc-9064b591-ac6c.cloud.databricks.com/
+  token: ${DATABRICKS_TOKEN}
+
+collibra:
+  base-url: https://dataeconomy-training.collibra.com
+  snapshot:
+    cache-ttl-seconds: 300
+  graphql-path: /graphql/knowledgeGraph/v1
+
+  oauth:
+    token-url: https://dataeconomy-training.collibra.com/rest/oauth/v2/token
+    client-id: ${COLLIBRA_OAUTH_CLIENT_ID}
+    client-secret: ${COLLIBRA_OAUTH_CLIENT_SECRET}
+
+  semantic:
+    domains:
+      - Customer 360 Business Glossary
+      - Customer 360 Source Systems
+      - Customer 360 Business Rules
+      - Customer 360 Data Quality Rules
+
+    asset-types:
+      - Business Term
+      - Business Entity
+      - System
+      - Business Rule
+      - Data Quality Rule
+
+    cache:
+      refresh-after-minutes: 10
+      expire-after-minutes: 30
+      maximum-scopes: 100
+
+    search:
+      max-results: 10
+      minimum-confidence: 0.70

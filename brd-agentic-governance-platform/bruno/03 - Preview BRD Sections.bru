@@ -1,0 +1,15 @@
+meta {
+  name: 03 - Preview BRD Sections
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/brd/documents/sections/preview
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(../samples/Customer360_Business_Requirements_Document.docx)
+}

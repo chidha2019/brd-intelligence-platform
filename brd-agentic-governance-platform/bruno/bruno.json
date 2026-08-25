@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Customer 360 Deterministic BRD Canonicalization",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

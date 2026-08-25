@@ -1,0 +1,2392 @@
+{
+  "status": "SEALED",
+  "seal": "9a6fdd3bcb0455539afbb3785ff7ada39a03417801ff181b1b2270a0697fcdbd",
+  "durationMillis": 0,
+  "artifact": {
+    "artifact": {
+      "documentId": "22222222-2222-4222-8222-222222222222",
+      "workflowId": "11111111-1111-4111-8111-111111111111",
+      "artifactType": "BRD_CANONICAL_SPECIFICATION",
+      "schemaVersion": "1.0.0",
+      "artifactVersion": "CANONICAL-1.0",
+      "status": "SEALED",
+      "createdAt": "2026-08-23T16:00:00Z"
+    },
+    "document": {
+      "title": "Customer 360 Golden Record",
+      "documentReference": "C360-BRD-001",
+      "project": "Customer 360 Golden Record",
+      "businessUnit": "Banking & Financial Services",
+      "version": "1.0",
+      "status": "Demo baseline",
+      "documentDate": "23 August 2026",
+      "businessOwner": "Customer Data Governance Office",
+      "platformScope": "Databricks catalog customer360_demo and Collibra business glossary",
+      "filename": "Customer360_Business_Requirements_Document.docx",
+      "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sourceSha256": "7a23ba846e8d0fd9d791f670ad5f390cc00b49f5bd44aa85ba27aa6850e3506a",
+      "evidence": [
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:2",
+          "quote": "Customer 360 Golden Record",
+          "extractionMethod": "TITLE"
+        },
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:3",
+          "quote": "Business Requirements Document | Banking & Financial Services",
+          "extractionMethod": "LABEL_VALUE"
+        },
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:4",
+          "quote": "Document ID: C360-BRD-001",
+          "extractionMethod": "LABEL_VALUE"
+        },
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:5",
+          "quote": "Version: 1.0 | Status: Demo baseline",
+          "extractionMethod": "LABEL_VALUE"
+        },
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:6",
+          "quote": "Date: 23 August 2026",
+          "extractionMethod": "LABEL_VALUE"
+        },
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:7",
+          "quote": "Business owner: Customer Data Governance Office",
+          "extractionMethod": "LABEL_VALUE"
+        },
+        {
+          "sectionId": "SECTION-001",
+          "sectionTitle": "Document Information",
+          "locator": "paragraph:8",
+          "quote": "Platform scope: Databricks catalog customer360_demo and Collibra business glossary",
+          "extractionMethod": "LABEL_VALUE"
+        }
+      ]
+    },
+    "extraction": {
+      "strategy": "DETERMINISTIC_SECTION_PARSER",
+      "parser": "APACHE_POI_PDFBOX",
+      "parserVersion": "1.0.0",
+      "llmUsed": false,
+      "inventedMetadataAllowed": false,
+      "extractedAt": "2026-08-23T16:00:00Z",
+      "supportedFormats": [
+        "DOCX",
+        "PDF",
+        "TXT",
+        "MD"
+      ]
+    },
+    "sections": [
+      {
+        "sectionId": "SECTION-001",
+        "title": "Document Information",
+        "normalizedTitle": "document information",
+        "ordinal": 1,
+        "blockCount": 8,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-002",
+        "title": "1. Business Background",
+        "normalizedTitle": "business background",
+        "ordinal": 2,
+        "blockCount": 2,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-003",
+        "title": "2. Business Objectives",
+        "normalizedTitle": "business objectives",
+        "ordinal": 3,
+        "blockCount": 5,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-004",
+        "title": "3. Scope",
+        "normalizedTitle": "scope",
+        "ordinal": 4,
+        "blockCount": 9,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-005",
+        "title": "4. Source Systems",
+        "normalizedTitle": "source systems",
+        "ordinal": 5,
+        "blockCount": 8,
+        "tableRowCount": 7
+      },
+      {
+        "sectionId": "SECTION-006",
+        "title": "5. Existing Source Datasets",
+        "normalizedTitle": "existing source datasets",
+        "ordinal": 6,
+        "blockCount": 13,
+        "tableRowCount": 11
+      },
+      {
+        "sectionId": "SECTION-007",
+        "title": "6. Business Entities and Attributes",
+        "normalizedTitle": "business entities and attributes",
+        "ordinal": 7,
+        "blockCount": 24,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-008",
+        "title": "7. Functional Requirements",
+        "normalizedTitle": "functional requirements",
+        "ordinal": 8,
+        "blockCount": 16,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-009",
+        "title": "8. Business Rules",
+        "normalizedTitle": "business rules",
+        "ordinal": 9,
+        "blockCount": 20,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-010",
+        "title": "9. Data Quality Rules",
+        "normalizedTitle": "data quality rules",
+        "ordinal": 10,
+        "blockCount": 24,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-011",
+        "title": "10. Matching and Survivorship",
+        "normalizedTitle": "matching and survivorship",
+        "ordinal": 11,
+        "blockCount": 4,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-012",
+        "title": "11. Data Governance and Collibra Semantics",
+        "normalizedTitle": "data governance and collibra semantics",
+        "ordinal": 12,
+        "blockCount": 2,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-013",
+        "title": "12. Security and Privacy Requirements",
+        "normalizedTitle": "security and privacy requirements",
+        "ordinal": 13,
+        "blockCount": 8,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-014",
+        "title": "13. Nonfunctional Requirements",
+        "normalizedTitle": "nonfunctional requirements",
+        "ordinal": 14,
+        "blockCount": 12,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-015",
+        "title": "14. Canonical Extraction Output",
+        "normalizedTitle": "canonical extraction output",
+        "ordinal": 15,
+        "blockCount": 2,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-016",
+        "title": "15. Acceptance Criteria",
+        "normalizedTitle": "acceptance criteria",
+        "ordinal": 16,
+        "blockCount": 18,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-017",
+        "title": "16. Open Decisions and Steward Actions",
+        "normalizedTitle": "open decisions and steward actions",
+        "ordinal": 17,
+        "blockCount": 7,
+        "tableRowCount": 0
+      },
+      {
+        "sectionId": "SECTION-018",
+        "title": "17. Approval",
+        "normalizedTitle": "approval",
+        "ordinal": 18,
+        "blockCount": 6,
+        "tableRowCount": 5
+      }
+    ],
+    "businessObjectives": [
+      {
+        "objectiveId": "OBJ-001",
+        "description": "Create one governed Customer Golden Record for every eligible real-world customer.",
+        "evidence": {
+          "sectionId": "SECTION-003",
+          "sectionTitle": "2. Business Objectives",
+          "locator": "paragraph:13",
+          "quote": "Create one governed Customer Golden Record for every eligible real-world customer.",
+          "extractionMethod": "SECTION_LIST"
+        }
+      },
+      {
+        "objectiveId": "OBJ-002",
+        "description": "Reconcile records across core banking, Salesforce CRM, credit cards, loans, KYC, internet banking, and mobile banking.",
+        "evidence": {
+          "sectionId": "SECTION-003",
+          "sectionTitle": "2. Business Objectives",
+          "locator": "paragraph:14",
+          "quote": "Reconcile records across core banking, Salesforce CRM, credit cards, loans, KYC, internet banking, and mobile banking.",
+          "extractionMethod": "SECTION_LIST"
+        }
+      },
+      {
+        "objectiveId": "OBJ-003",
+        "description": "Generate source-to-target mapping only after governed business concepts and source metadata have been validated.",
+        "evidence": {
+          "sectionId": "SECTION-003",
+          "sectionTitle": "2. Business Objectives",
+          "locator": "paragraph:15",
+          "quote": "Generate source-to-target mapping only after governed business concepts and source metadata have been validated.",
+          "extractionMethod": "SECTION_LIST"
+        }
+      },
+      {
+        "objectiveId": "OBJ-004",
+        "description": "Keep business rules, data-quality rules, stewardship ownership, evidence, and source lineage auditable.",
+        "evidence": {
+          "sectionId": "SECTION-003",
+          "sectionTitle": "2. Business Objectives",
+          "locator": "paragraph:16",
+          "quote": "Keep business rules, data-quality rules, stewardship ownership, evidence, and source lineage auditable.",
+          "extractionMethod": "SECTION_LIST"
+        }
+      },
+      {
+        "objectiveId": "OBJ-005",
+        "description": "Provide downstream analytics with a trustworthy customer profile without manually registering physical target tables in Collibra.",
+        "evidence": {
+          "sectionId": "SECTION-003",
+          "sectionTitle": "2. Business Objectives",
+          "locator": "paragraph:17",
+          "quote": "Provide downstream analytics with a trustworthy customer profile without manually registering physical target tables in Collibra.",
+          "extractionMethod": "SECTION_LIST"
+        }
+      }
+    ],
+    "scope": {
+      "included": [
+        {
+          "description": "Customer identity, demographics, contact details, lifecycle, and consent.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:20",
+            "quote": "Customer identity, demographics, contact details, lifecycle, and consent.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        },
+        {
+          "description": "Customer-to-account, customer-to-card, customer-to-loan, and customer-to-branch relationships.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:21",
+            "quote": "Customer-to-account, customer-to-card, customer-to-loan, and customer-to-branch relationships.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        },
+        {
+          "description": "KYC verification, risk classification, and digital activity indicators.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:22",
+            "quote": "KYC verification, risk classification, and digital activity indicators.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        },
+        {
+          "description": "Business-glossary alignment, semantic validation, business rules, data-quality rules, and STTM handoff.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:23",
+            "quote": "Business-glossary alignment, semantic validation, business rules, data-quality rules, and STTM handoff.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        }
+      ],
+      "excluded": [
+        {
+          "description": "Creating or preregistering physical target tables before an approved STTM exists.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:25",
+            "quote": "Creating or preregistering physical target tables before an approved STTM exists.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        },
+        {
+          "description": "Inventing source columns, join keys, transformation logic, or glossary definitions that are not supported by source evidence.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:26",
+            "quote": "Inventing source columns, join keys, transformation logic, or glossary definitions that are not supported by source evidence.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        },
+        {
+          "description": "Payment processing, credit decisioning, campaign execution, and production model deployment.",
+          "evidence": {
+            "sectionId": "SECTION-004",
+            "sectionTitle": "3. Scope",
+            "locator": "paragraph:27",
+            "quote": "Payment processing, credit decisioning, campaign execution, and production model deployment.",
+            "extractionMethod": "SCOPE_SUBSECTION"
+          }
+        }
+      ]
+    },
+    "sourceSystems": [
+      {
+        "systemId": "SYS-001",
+        "name": "Core Banking System",
+        "description": "Authoritative customer, deposit account, and branch relationships.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:2",
+          "quote": "Core Banking System | Authoritative customer, deposit account, and branch relationships.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "systemId": "SYS-002",
+        "name": "Salesforce CRM",
+        "description": "Sales and servicing contact details and relationship context.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:3",
+          "quote": "Salesforce CRM | Sales and servicing contact details and relationship context.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "systemId": "SYS-003",
+        "name": "Credit Card Platform",
+        "description": "Card account ownership and cardholder relationships.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:4",
+          "quote": "Credit Card Platform | Card account ownership and cardholder relationships.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "systemId": "SYS-004",
+        "name": "Loan Origination System",
+        "description": "Loan account ownership and borrower relationships.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:5",
+          "quote": "Loan Origination System | Loan account ownership and borrower relationships.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "systemId": "SYS-005",
+        "name": "KYC and Compliance Platform",
+        "description": "Identity verification, due diligence, and risk evidence.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:6",
+          "quote": "KYC and Compliance Platform | Identity verification, due diligence, and risk evidence.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "systemId": "SYS-006",
+        "name": "Internet Banking Platform",
+        "description": "Online profile activity and channel engagement.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:7",
+          "quote": "Internet Banking Platform | Online profile activity and channel engagement.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "systemId": "SYS-007",
+        "name": "Mobile Banking Platform",
+        "description": "Mobile profile activity and channel engagement.",
+        "evidence": {
+          "sectionId": "SECTION-005",
+          "sectionTitle": "4. Source Systems",
+          "locator": "table:1/row:8",
+          "quote": "Mobile Banking Platform | Mobile profile activity and channel engagement.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      }
+    ],
+    "sourceDatasets": [
+      {
+        "datasetId": "DATASET-001",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "core_customer",
+        "qualifiedName": "customer360_demo.bronze.core_customer",
+        "sourceSystem": "Core Banking",
+        "businessMeaning": "Customer identity and primary profile.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:2",
+          "quote": "core_customer | Core Banking | Customer identity and primary profile.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-002",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "core_account",
+        "qualifiedName": "customer360_demo.bronze.core_account",
+        "sourceSystem": "Core Banking",
+        "businessMeaning": "Core account relationships.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:3",
+          "quote": "core_account | Core Banking | Core account relationships.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-003",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "core_branch",
+        "qualifiedName": "customer360_demo.bronze.core_branch",
+        "sourceSystem": "Core Banking",
+        "businessMeaning": "Branch reference and servicing context.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:4",
+          "quote": "core_branch | Core Banking | Branch reference and servicing context.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-004",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "salesforce_contact",
+        "qualifiedName": "customer360_demo.bronze.salesforce_contact",
+        "sourceSystem": "Salesforce CRM",
+        "businessMeaning": "CRM contact and customer interaction context.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:5",
+          "quote": "salesforce_contact | Salesforce CRM | CRM contact and customer interaction context.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-005",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "card_account",
+        "qualifiedName": "customer360_demo.bronze.card_account",
+        "sourceSystem": "Card Platform",
+        "businessMeaning": "Credit card account context.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:6",
+          "quote": "card_account | Card Platform | Credit card account context.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-006",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "cardholder_relationship",
+        "qualifiedName": "customer360_demo.bronze.cardholder_relationship",
+        "sourceSystem": "Card Platform",
+        "businessMeaning": "Customer-to-cardholder associations.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:7",
+          "quote": "cardholder_relationship | Card Platform | Customer-to-cardholder associations.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-007",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "loan_account",
+        "qualifiedName": "customer360_demo.bronze.loan_account",
+        "sourceSystem": "Loan Platform",
+        "businessMeaning": "Loan account context.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:8",
+          "quote": "loan_account | Loan Platform | Loan account context.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-008",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "loan_borrower_relationship",
+        "qualifiedName": "customer360_demo.bronze.loan_borrower_relationship",
+        "sourceSystem": "Loan Platform",
+        "businessMeaning": "Customer-to-borrower associations.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:9",
+          "quote": "loan_borrower_relationship | Loan Platform | Customer-to-borrower associations.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-009",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "kyc_record",
+        "qualifiedName": "customer360_demo.bronze.kyc_record",
+        "sourceSystem": "KYC Platform",
+        "businessMeaning": "Identity verification and compliance evidence.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:10",
+          "quote": "kyc_record | KYC Platform | Identity verification and compliance evidence.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-010",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "internet_profile_event",
+        "qualifiedName": "customer360_demo.bronze.internet_profile_event",
+        "sourceSystem": "Internet Banking",
+        "businessMeaning": "Online profile and channel activity.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:11",
+          "quote": "internet_profile_event | Internet Banking | Online profile and channel activity.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      },
+      {
+        "datasetId": "DATASET-011",
+        "catalog": "customer360_demo",
+        "schema": "bronze",
+        "table": "mobile_profile_event",
+        "qualifiedName": "customer360_demo.bronze.mobile_profile_event",
+        "sourceSystem": "Mobile Banking",
+        "businessMeaning": "Mobile profile and channel activity.",
+        "evidence": {
+          "sectionId": "SECTION-006",
+          "sectionTitle": "5. Existing Source Datasets",
+          "locator": "table:2/row:12",
+          "quote": "mobile_profile_event | Mobile Banking | Mobile profile and channel activity.",
+          "extractionMethod": "TABLE_ROW"
+        }
+      }
+    ],
+    "businessEntities": [
+      {
+        "entityId": "ENTITY-001",
+        "name": "Customer",
+        "description": "A unique real-world person or organization with a banking relationship.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-001-ATTR-001",
+            "name": "Customer Identifier",
+            "entityName": "Customer",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:37",
+              "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-001-ATTR-002",
+            "name": "Full Name",
+            "entityName": "Customer",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:37",
+              "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-001-ATTR-003",
+            "name": "Date of Birth",
+            "entityName": "Customer",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:37",
+              "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-001-ATTR-004",
+            "name": "Customer Status",
+            "entityName": "Customer",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:37",
+              "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-001-ATTR-005",
+            "name": "Customer Segment",
+            "entityName": "Customer",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:37",
+              "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-001-ATTR-006",
+            "name": "Risk Rating",
+            "entityName": "Customer",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:37",
+              "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:35",
+          "quote": "Customer",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-002",
+        "name": "Contact",
+        "description": "A governed communication channel associated with a customer.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-002-ATTR-001",
+            "name": "Email Address",
+            "entityName": "Contact",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:40",
+              "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-002-ATTR-002",
+            "name": "Mobile Number",
+            "entityName": "Contact",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:40",
+              "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-002-ATTR-003",
+            "name": "Preferred Contact Channel",
+            "entityName": "Contact",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:40",
+              "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-002-ATTR-004",
+            "name": "Consent Status",
+            "entityName": "Contact",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:40",
+              "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:38",
+          "quote": "Contact",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-003",
+        "name": "Account",
+        "description": "A financial account linked to an identified customer.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-003-ATTR-001",
+            "name": "Account Identifier",
+            "entityName": "Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:43",
+              "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-003-ATTR-002",
+            "name": "Account Type",
+            "entityName": "Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:43",
+              "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-003-ATTR-003",
+            "name": "Account Status",
+            "entityName": "Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:43",
+              "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-003-ATTR-004",
+            "name": "Relationship Type",
+            "entityName": "Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:43",
+              "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:41",
+          "quote": "Account",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-004",
+        "name": "Card Account",
+        "description": "A credit card account and its associated cardholder relationship.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-004-ATTR-001",
+            "name": "Card Account Identifier",
+            "entityName": "Card Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:46",
+              "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-004-ATTR-002",
+            "name": "Cardholder Role",
+            "entityName": "Card Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:46",
+              "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-004-ATTR-003",
+            "name": "Card Account Status",
+            "entityName": "Card Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:46",
+              "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:44",
+          "quote": "Card Account",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-005",
+        "name": "Loan Account",
+        "description": "A lending facility and its associated borrower relationship.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-005-ATTR-001",
+            "name": "Loan Account Identifier",
+            "entityName": "Loan Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:49",
+              "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-005-ATTR-002",
+            "name": "Borrower Role",
+            "entityName": "Loan Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:49",
+              "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-005-ATTR-003",
+            "name": "Loan Account Status",
+            "entityName": "Loan Account",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:49",
+              "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:47",
+          "quote": "Loan Account",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-006",
+        "name": "Branch",
+        "description": "A servicing branch associated with a customer or account relationship.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-006-ATTR-001",
+            "name": "Branch Identifier",
+            "entityName": "Branch",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:52",
+              "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-006-ATTR-002",
+            "name": "Branch Name",
+            "entityName": "Branch",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:52",
+              "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-006-ATTR-003",
+            "name": "Servicing Region",
+            "entityName": "Branch",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:52",
+              "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:50",
+          "quote": "Branch",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-007",
+        "name": "KYC Record",
+        "description": "A customer due-diligence and identity-verification record.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-007-ATTR-001",
+            "name": "KYC Status",
+            "entityName": "KYC Record",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:55",
+              "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-007-ATTR-002",
+            "name": "Verification Date",
+            "entityName": "KYC Record",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:55",
+              "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-007-ATTR-003",
+            "name": "Risk Classification",
+            "entityName": "KYC Record",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:55",
+              "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:53",
+          "quote": "KYC Record",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "entityId": "ENTITY-008",
+        "name": "Digital Profile",
+        "description": "A customer profile or activity indicator from an online or mobile channel.",
+        "attributes": [
+          {
+            "attributeId": "ENTITY-008-ATTR-001",
+            "name": "Digital Channel",
+            "entityName": "Digital Profile",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:58",
+              "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-008-ATTR-002",
+            "name": "Profile Status",
+            "entityName": "Digital Profile",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:58",
+              "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          },
+          {
+            "attributeId": "ENTITY-008-ATTR-003",
+            "name": "Last Activity Date",
+            "entityName": "Digital Profile",
+            "evidence": {
+              "sectionId": "SECTION-007",
+              "sectionTitle": "6. Business Entities and Attributes",
+              "locator": "paragraph:58",
+              "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+              "extractionMethod": "ATTRIBUTE_LIST"
+            }
+          }
+        ],
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:56",
+          "quote": "Digital Profile",
+          "extractionMethod": "SUBHEADING"
+        }
+      }
+    ],
+    "businessRequirements": [
+      {
+        "requirementId": "FR-001",
+        "title": "Discover source metadata",
+        "description": "Read the existing customer360_demo.bronze source datasets and discover their actual table and column metadata without inventing fields.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:60..paragraph:61",
+          "quote": "FR-001: Discover source metadata Read the existing customer360_demo.bronze source datasets and discover their actual table and column metadata without inventing fields.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-002",
+        "title": "Extract canonical requirements",
+        "description": "Transform this BRD into a canonical, evidence-backed JSON document containing entities, attributes, source systems, source datasets, rules, and acceptance criteria.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:62..paragraph:63",
+          "quote": "FR-002: Extract canonical requirements Transform this BRD into a canonical, evidence-backed JSON document containing entities, attributes, source systems, source datasets, rules, and acceptance criteria.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-003",
+        "title": "Search governed semantics",
+        "description": "Search Collibra business terms, logical entities, source systems, business rules, and data-quality rules that are relevant to the extracted BRD.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:64..paragraph:65",
+          "quote": "FR-003: Search governed semantics Search Collibra business terms, logical entities, source systems, business rules, and data-quality rules that are relevant to the extracted BRD.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-004",
+        "title": "Validate business concepts",
+        "description": "Identify matched concepts, synonyms, ambiguities, missing glossary terms, and conflicting semantic definitions.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:66..paragraph:67",
+          "quote": "FR-004: Validate business concepts Identify matched concepts, synonyms, ambiguities, missing glossary terms, and conflicting semantic definitions.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-005",
+        "title": "Generate evidence-based STTM",
+        "description": "Generate source-to-target mapping only from validated requirements, observed source metadata, and approved governed semantics.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:68..paragraph:69",
+          "quote": "FR-005: Generate evidence-based STTM Generate source-to-target mapping only from validated requirements, observed source metadata, and approved governed semantics.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-006",
+        "title": "Preserve traceability",
+        "description": "Maintain traceability from BRD requirement to Collibra semantic asset, Databricks source dataset or column, mapping decision, and generated target field.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:70..paragraph:71",
+          "quote": "FR-006: Preserve traceability Maintain traceability from BRD requirement to Collibra semantic asset, Databricks source dataset or column, mapping decision, and generated target field.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-007",
+        "title": "Surface stewardship decisions",
+        "description": "Route unresolved glossary matches, source ambiguities, missing ownership, and failed quality conditions to a steward for review.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:72..paragraph:73",
+          "quote": "FR-007: Surface stewardship decisions Route unresolved glossary matches, source ambiguities, missing ownership, and failed quality conditions to a steward for review.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "FR-008",
+        "title": "Support repeatable execution",
+        "description": "Support rerunning extraction and semantic validation when the BRD or source metadata changes.",
+        "evidence": {
+          "sectionId": "SECTION-008",
+          "sectionTitle": "7. Functional Requirements",
+          "locator": "paragraph:74..paragraph:75",
+          "quote": "FR-008: Support repeatable execution Support rerunning extraction and semantic validation when the BRD or source metadata changes.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      }
+    ],
+    "businessRules": [
+      {
+        "ruleId": "BR-001",
+        "title": "Customer uniqueness",
+        "description": "Each approved Customer Golden Record must represent one real-world customer and must have one governed customer identifier.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:77..paragraph:78",
+          "quote": "BR-001: Customer uniqueness Each approved Customer Golden Record must represent one real-world customer and must have one governed customer identifier.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-002",
+        "title": "Customer survivorship",
+        "description": "Conflicting customer attributes must be resolved according to an explicitly approved source precedence rule; precedence must not be invented.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:79..paragraph:80",
+          "quote": "BR-002: Customer survivorship Conflicting customer attributes must be resolved according to an explicitly approved source precedence rule; precedence must not be invented.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-003",
+        "title": "Active relationship eligibility",
+        "description": "Only approved active financial relationships may contribute to an active customer relationship view.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:81..paragraph:82",
+          "quote": "BR-003: Active relationship eligibility Only approved active financial relationships may contribute to an active customer relationship view.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-004",
+        "title": "Contact consent enforcement",
+        "description": "A customer contact channel may be marked available for communication only when its applicable consent status permits the intended usage.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:83..paragraph:84",
+          "quote": "BR-004: Contact consent enforcement A customer contact channel may be marked available for communication only when its applicable consent status permits the intended usage.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-005",
+        "title": "KYC eligibility",
+        "description": "Customer verification and risk classification must reflect the latest approved and valid KYC evidence.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:85..paragraph:86",
+          "quote": "BR-005: KYC eligibility Customer verification and risk classification must reflect the latest approved and valid KYC evidence.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-006",
+        "title": "Card ownership",
+        "description": "A card account relationship must preserve whether the customer is a primary or additional cardholder when supported by source evidence.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:87..paragraph:88",
+          "quote": "BR-006: Card ownership A card account relationship must preserve whether the customer is a primary or additional cardholder when supported by source evidence.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-007",
+        "title": "Loan ownership",
+        "description": "A loan account relationship must preserve the customer borrower role when supported by source evidence.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:89..paragraph:90",
+          "quote": "BR-007: Loan ownership A loan account relationship must preserve the customer borrower role when supported by source evidence.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-008",
+        "title": "Digital activity recency",
+        "description": "Digital engagement indicators must use a governed event timestamp and an approved recency window.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:91..paragraph:92",
+          "quote": "BR-008: Digital activity recency Digital engagement indicators must use a governed event timestamp and an approved recency window.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-009",
+        "title": "Branch assignment",
+        "description": "A customer servicing branch must be assigned using an approved customer-to-account or account-to-branch relationship.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:93..paragraph:94",
+          "quote": "BR-009: Branch assignment A customer servicing branch must be assigned using an approved customer-to-account or account-to-branch relationship.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "BR-010",
+        "title": "Traceable mapping",
+        "description": "Every generated target field must trace to an approved business term and to an observed source field, expression, or explicitly approved constant.",
+        "evidence": {
+          "sectionId": "SECTION-009",
+          "sectionTitle": "8. Business Rules",
+          "locator": "paragraph:95..paragraph:96",
+          "quote": "BR-010: Traceable mapping Every generated target field must trace to an approved business term and to an observed source field, expression, or explicitly approved constant.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      }
+    ],
+    "dataQualityRules": [
+      {
+        "ruleId": "DQ-001",
+        "title": "Customer identifier completeness",
+        "description": "The governed customer identifier must not be null for an approved Customer Golden Record.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:98..paragraph:99",
+          "quote": "DQ-001: Customer identifier completeness The governed customer identifier must not be null for an approved Customer Golden Record.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-002",
+        "title": "Customer identifier uniqueness",
+        "description": "The governed customer identifier must be unique within the approved Customer Golden Record population.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:100..paragraph:101",
+          "quote": "DQ-002: Customer identifier uniqueness The governed customer identifier must be unique within the approved Customer Golden Record population.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-003",
+        "title": "Customer name completeness",
+        "description": "An approved customer record must include the minimum governed customer name information.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:102..paragraph:103",
+          "quote": "DQ-003: Customer name completeness An approved customer record must include the minimum governed customer name information.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-004",
+        "title": "Email validity",
+        "description": "Where an email address is present, it must satisfy the approved email-format validation rule.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:104..paragraph:105",
+          "quote": "DQ-004: Email validity Where an email address is present, it must satisfy the approved email-format validation rule.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-005",
+        "title": "Mobile validity",
+        "description": "Where a mobile number is present, it must satisfy the approved country-aware phone-format validation rule.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:106..paragraph:107",
+          "quote": "DQ-005: Mobile validity Where a mobile number is present, it must satisfy the approved country-aware phone-format validation rule.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-006",
+        "title": "Birth date plausibility",
+        "description": "Where a date of birth is present, it must not be in the future and must satisfy the approved age-range policy.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:108..paragraph:109",
+          "quote": "DQ-006: Birth date plausibility Where a date of birth is present, it must not be in the future and must satisfy the approved age-range policy.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-007",
+        "title": "Relationship referential integrity",
+        "description": "Each account, cardholder, and borrower relationship must resolve to a valid customer and a valid referenced financial account.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:110..paragraph:111",
+          "quote": "DQ-007: Relationship referential integrity Each account, cardholder, and borrower relationship must resolve to a valid customer and a valid referenced financial account.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-008",
+        "title": "KYC status consistency",
+        "description": "The exposed KYC status must agree with the latest approved valid KYC record.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:112..paragraph:113",
+          "quote": "DQ-008: KYC status consistency The exposed KYC status must agree with the latest approved valid KYC record.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-009",
+        "title": "Consent value validity",
+        "description": "Consent status must contain only values approved in the governed consent reference set.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:114..paragraph:115",
+          "quote": "DQ-009: Consent value validity Consent status must contain only values approved in the governed consent reference set.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-010",
+        "title": "Digital timestamp validity",
+        "description": "Internet and mobile profile activity timestamps must be parseable and must not lie unreasonably in the future.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:116..paragraph:117",
+          "quote": "DQ-010: Digital timestamp validity Internet and mobile profile activity timestamps must be parseable and must not lie unreasonably in the future.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-011",
+        "title": "Source dataset availability",
+        "description": "Every dataset selected for an approved STTM must exist in the observed Databricks source catalog.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:118..paragraph:119",
+          "quote": "DQ-011: Source dataset availability Every dataset selected for an approved STTM must exist in the observed Databricks source catalog.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "ruleId": "DQ-012",
+        "title": "Semantic completeness",
+        "description": "Every generated business attribute must map to an approved Collibra business term or be explicitly flagged for steward review.",
+        "evidence": {
+          "sectionId": "SECTION-010",
+          "sectionTitle": "9. Data Quality Rules",
+          "locator": "paragraph:120..paragraph:121",
+          "quote": "DQ-012: Semantic completeness Every generated business attribute must map to an approved Collibra business term or be explicitly flagged for steward review.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      }
+    ],
+    "businessTermCandidates": [
+      {
+        "candidateId": "TERM-001",
+        "name": "Customer",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:35",
+          "quote": "Customer",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-002",
+        "name": "Customer Identifier",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:37",
+          "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-003",
+        "name": "Full Name",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:37",
+          "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-004",
+        "name": "Date of Birth",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:37",
+          "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-005",
+        "name": "Customer Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:37",
+          "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-006",
+        "name": "Customer Segment",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:37",
+          "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-007",
+        "name": "Risk Rating",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Customer",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:37",
+          "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-008",
+        "name": "Contact",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Contact",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:38",
+          "quote": "Contact",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-009",
+        "name": "Email Address",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Contact",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:40",
+          "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-010",
+        "name": "Mobile Number",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Contact",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:40",
+          "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-011",
+        "name": "Preferred Contact Channel",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Contact",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:40",
+          "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-012",
+        "name": "Consent Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Contact",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:40",
+          "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-013",
+        "name": "Account",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:41",
+          "quote": "Account",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-014",
+        "name": "Account Identifier",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:43",
+          "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-015",
+        "name": "Account Type",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:43",
+          "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-016",
+        "name": "Account Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:43",
+          "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-017",
+        "name": "Relationship Type",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:43",
+          "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-018",
+        "name": "Card Account",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Card Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:44",
+          "quote": "Card Account",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-019",
+        "name": "Card Account Identifier",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Card Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:46",
+          "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-020",
+        "name": "Cardholder Role",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Card Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:46",
+          "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-021",
+        "name": "Card Account Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Card Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:46",
+          "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-022",
+        "name": "Loan Account",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Loan Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:47",
+          "quote": "Loan Account",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-023",
+        "name": "Loan Account Identifier",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Loan Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:49",
+          "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-024",
+        "name": "Borrower Role",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Loan Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:49",
+          "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-025",
+        "name": "Loan Account Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Loan Account",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:49",
+          "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-026",
+        "name": "Branch",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Branch",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:50",
+          "quote": "Branch",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-027",
+        "name": "Branch Identifier",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Branch",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:52",
+          "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-028",
+        "name": "Branch Name",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Branch",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:52",
+          "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-029",
+        "name": "Servicing Region",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Branch",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:52",
+          "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-030",
+        "name": "KYC Record",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "KYC Record",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:53",
+          "quote": "KYC Record",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-031",
+        "name": "KYC Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "KYC Record",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:55",
+          "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-032",
+        "name": "Verification Date",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "KYC Record",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:55",
+          "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-033",
+        "name": "Risk Classification",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "KYC Record",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:55",
+          "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-034",
+        "name": "Digital Profile",
+        "conceptType": "BUSINESS_ENTITY",
+        "relatedEntity": "Digital Profile",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:56",
+          "quote": "Digital Profile",
+          "extractionMethod": "SUBHEADING"
+        }
+      },
+      {
+        "candidateId": "TERM-035",
+        "name": "Digital Channel",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Digital Profile",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:58",
+          "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-036",
+        "name": "Profile Status",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Digital Profile",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:58",
+          "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      },
+      {
+        "candidateId": "TERM-037",
+        "name": "Last Activity Date",
+        "conceptType": "BUSINESS_ATTRIBUTE",
+        "relatedEntity": "Digital Profile",
+        "glossaryStatus": "UNVALIDATED",
+        "evidence": {
+          "sectionId": "SECTION-007",
+          "sectionTitle": "6. Business Entities and Attributes",
+          "locator": "paragraph:58",
+          "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+          "extractionMethod": "ATTRIBUTE_LIST"
+        }
+      }
+    ],
+    "governanceRequirements": [
+      {
+        "requirementId": "GOV-001",
+        "description": "Collibra is the system of record for business meaning, approved glossary terms, logical entities, source-system descriptions, business rules, data-quality rules, and stewardship ownership. The semantic validation agent must query the existing governed assets rather than duplicating or manually preregistering physical target tables.",
+        "evidence": {
+          "sectionId": "SECTION-012",
+          "sectionTitle": "11. Data Governance and Collibra Semantics",
+          "locator": "paragraph:128",
+          "quote": "Collibra is the system of record for business meaning, approved glossary terms, logical entities, source-system descriptions, business rules, data-quality rules, and stewardship ownership. The semantic validation agent must query the existing governed assets rather than duplicating or manually preregistering physical target tables.",
+          "extractionMethod": "GOVERNANCE_SECTION"
+        }
+      },
+      {
+        "requirementId": "GOV-002",
+        "description": "The extraction agent produces candidate business concepts. A separate semantic search and validation stage resolves those concepts against Collibra. Databricks source catalog inspection supplies observed physical metadata. Only the approved intersection of those three evidence sources may be used by an STTM generation agent.",
+        "evidence": {
+          "sectionId": "SECTION-012",
+          "sectionTitle": "11. Data Governance and Collibra Semantics",
+          "locator": "paragraph:129",
+          "quote": "The extraction agent produces candidate business concepts. A separate semantic search and validation stage resolves those concepts against Collibra. Databricks source catalog inspection supplies observed physical metadata. Only the approved intersection of those three evidence sources may be used by an STTM generation agent.",
+          "extractionMethod": "GOVERNANCE_SECTION"
+        }
+      }
+    ],
+    "securityRequirements": [
+      {
+        "requirementId": "SEC-001",
+        "title": "Least-privilege integration",
+        "description": "Collibra, Databricks, and downstream services must use service identities with the minimum read or write privileges required by their stage.",
+        "evidence": {
+          "sectionId": "SECTION-013",
+          "sectionTitle": "12. Security and Privacy Requirements",
+          "locator": "paragraph:131..paragraph:132",
+          "quote": "SEC-001: Least-privilege integration Collibra, Databricks, and downstream services must use service identities with the minimum read or write privileges required by their stage.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "SEC-002",
+        "title": "Sensitive-data minimization",
+        "description": "The BRD extraction and semantic matching workflow must avoid copying customer production data when metadata and governed definitions are sufficient.",
+        "evidence": {
+          "sectionId": "SECTION-013",
+          "sectionTitle": "12. Security and Privacy Requirements",
+          "locator": "paragraph:133..paragraph:134",
+          "quote": "SEC-002: Sensitive-data minimization The BRD extraction and semantic matching workflow must avoid copying customer production data when metadata and governed definitions are sufficient.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "SEC-003",
+        "title": "Secret handling",
+        "description": "OAuth client secrets, Databricks tokens, API keys, and model-service credentials must be supplied through secret management or environment variables.",
+        "evidence": {
+          "sectionId": "SECTION-013",
+          "sectionTitle": "12. Security and Privacy Requirements",
+          "locator": "paragraph:135..paragraph:136",
+          "quote": "SEC-003: Secret handling OAuth client secrets, Databricks tokens, API keys, and model-service credentials must be supplied through secret management or environment variables.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "SEC-004",
+        "title": "Auditability",
+        "description": "Record extraction requests, semantic matches, approvals, model version, schema version, and STTM decisions without exposing protected customer values.",
+        "evidence": {
+          "sectionId": "SECTION-013",
+          "sectionTitle": "12. Security and Privacy Requirements",
+          "locator": "paragraph:137..paragraph:138",
+          "quote": "SEC-004: Auditability Record extraction requests, semantic matches, approvals, model version, schema version, and STTM decisions without exposing protected customer values.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      }
+    ],
+    "nonfunctionalRequirements": [
+      {
+        "requirementId": "NFR-001",
+        "title": "Local model execution",
+        "description": "The extraction model must support local deployment so that BRD content does not need to be sent to an external hosted LLM.",
+        "evidence": {
+          "sectionId": "SECTION-014",
+          "sectionTitle": "13. Nonfunctional Requirements",
+          "locator": "paragraph:140..paragraph:141",
+          "quote": "NFR-001: Local model execution The extraction model must support local deployment so that BRD content does not need to be sent to an external hosted LLM.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "NFR-002",
+        "title": "Deterministic extraction",
+        "description": "Use constrained, schema-guided extraction with low-temperature or deterministic decoding and preserve identifiers exactly as written.",
+        "evidence": {
+          "sectionId": "SECTION-014",
+          "sectionTitle": "13. Nonfunctional Requirements",
+          "locator": "paragraph:142..paragraph:143",
+          "quote": "NFR-002: Deterministic extraction Use constrained, schema-guided extraction with low-temperature or deterministic decoding and preserve identifiers exactly as written.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "NFR-003",
+        "title": "Reproducible deployment",
+        "description": "Support a documented local installation and an optional containerized deployment.",
+        "evidence": {
+          "sectionId": "SECTION-014",
+          "sectionTitle": "13. Nonfunctional Requirements",
+          "locator": "paragraph:144..paragraph:145",
+          "quote": "NFR-003: Reproducible deployment Support a documented local installation and an optional containerized deployment.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "NFR-004",
+        "title": "Operational observability",
+        "description": "Expose health status, request correlation, extraction-stage duration, validation failures, and model configuration.",
+        "evidence": {
+          "sectionId": "SECTION-014",
+          "sectionTitle": "13. Nonfunctional Requirements",
+          "locator": "paragraph:146..paragraph:147",
+          "quote": "NFR-004: Operational observability Expose health status, request correlation, extraction-stage duration, validation failures, and model configuration.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "NFR-005",
+        "title": "Recoverable integrations",
+        "description": "Handle expiring Collibra tokens, transient service failures, unsupported documents, and invalid extraction responses clearly.",
+        "evidence": {
+          "sectionId": "SECTION-014",
+          "sectionTitle": "13. Nonfunctional Requirements",
+          "locator": "paragraph:148..paragraph:149",
+          "quote": "NFR-005: Recoverable integrations Handle expiring Collibra tokens, transient service failures, unsupported documents, and invalid extraction responses clearly.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "requirementId": "NFR-006",
+        "title": "Document support",
+        "description": "Support extraction from Word DOCX, PDF, and plain-text BRD documents.",
+        "evidence": {
+          "sectionId": "SECTION-014",
+          "sectionTitle": "13. Nonfunctional Requirements",
+          "locator": "paragraph:150..paragraph:151",
+          "quote": "NFR-006: Document support Support extraction from Word DOCX, PDF, and plain-text BRD documents.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "criterionId": "AC-001",
+        "title": "Document parsing",
+        "description": "The solution accepts this Word BRD and produces a canonical JSON response without manual copy-and-paste.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:156..paragraph:157",
+          "quote": "AC-001: Document parsing The solution accepts this Word BRD and produces a canonical JSON response without manual copy-and-paste.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-002",
+        "title": "Source recognition",
+        "description": "The canonical response identifies the observed customer360_demo catalog, the bronze schema, and all eleven explicitly listed source datasets.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:158..paragraph:159",
+          "quote": "AC-002: Source recognition The canonical response identifies the observed customer360_demo catalog, the bronze schema, and all eleven explicitly listed source datasets.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-003",
+        "title": "Rule extraction",
+        "description": "The solution extracts all ten BR-prefixed business rules and all twelve DQ-prefixed data-quality rules with their original identifiers.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:160..paragraph:161",
+          "quote": "AC-003: Rule extraction The solution extracts all ten BR-prefixed business rules and all twelve DQ-prefixed data-quality rules with their original identifiers.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-004",
+        "title": "Glossary matching",
+        "description": "Extracted business concepts can be submitted to a Collibra semantic matching stage and unmatched concepts are reported.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:162..paragraph:163",
+          "quote": "AC-004: Glossary matching Extracted business concepts can be submitted to a Collibra semantic matching stage and unmatched concepts are reported.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-005",
+        "title": "No invented metadata",
+        "description": "No physical source column, join key, target table, or transformation expression is asserted without supporting metadata or explicit steward approval.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:164..paragraph:165",
+          "quote": "AC-005: No invented metadata No physical source column, join key, target table, or transformation expression is asserted without supporting metadata or explicit steward approval.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-006",
+        "title": "Traceable STTM handoff",
+        "description": "The workflow produces an evidence-backed request for source-to-target mapping after semantic and source metadata validation.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:166..paragraph:167",
+          "quote": "AC-006: Traceable STTM handoff The workflow produces an evidence-backed request for source-to-target mapping after semantic and source metadata validation.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-007",
+        "title": "Read-only source inspection",
+        "description": "Databricks metadata inspection and Collibra semantic discovery do not create physical target assets.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:168..paragraph:169",
+          "quote": "AC-007: Read-only source inspection Databricks metadata inspection and Collibra semantic discovery do not create physical target assets.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-008",
+        "title": "Local demo readiness",
+        "description": "A deterministic mock mode demonstrates the end-to-end extraction interface before local model weights are downloaded.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:170..paragraph:171",
+          "quote": "AC-008: Local demo readiness A deterministic mock mode demonstrates the end-to-end extraction interface before local model weights are downloaded.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      },
+      {
+        "criterionId": "AC-009",
+        "title": "Operational handling",
+        "description": "The solution reports expired Collibra credentials and unavailable local extraction services with actionable error messages.",
+        "evidence": {
+          "sectionId": "SECTION-016",
+          "sectionTitle": "15. Acceptance Criteria",
+          "locator": "paragraph:172..paragraph:173",
+          "quote": "AC-009: Operational handling The solution reports expired Collibra credentials and unavailable local extraction services with actionable error messages.",
+          "extractionMethod": "IDENTIFIER_AND_DESCRIPTION"
+        }
+      }
+    ],
+    "openDecisions": [
+      {
+        "decisionId": "DECISION-001",
+        "description": "Confirm actual physical columns and candidate relationship keys for the eleven bronze datasets.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:175",
+          "quote": "Confirm actual physical columns and candidate relationship keys for the eleven bronze datasets.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      },
+      {
+        "decisionId": "DECISION-002",
+        "description": "Approve the customer match strategy, duplicate-resolution thresholds, and exception workflow.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:176",
+          "quote": "Approve the customer match strategy, duplicate-resolution thresholds, and exception workflow.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      },
+      {
+        "decisionId": "DECISION-003",
+        "description": "Approve source precedence for name, email, mobile number, customer status, and risk classification.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:177",
+          "quote": "Approve source precedence for name, email, mobile number, customer status, and risk classification.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      },
+      {
+        "decisionId": "DECISION-004",
+        "description": "Confirm the governed reference values for customer status, consent status, borrower role, and cardholder role.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:178",
+          "quote": "Confirm the governed reference values for customer status, consent status, borrower role, and cardholder role.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      },
+      {
+        "decisionId": "DECISION-005",
+        "description": "Approve the digital activity recency window and timestamp interpretation.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:179",
+          "quote": "Approve the digital activity recency window and timestamp interpretation.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      },
+      {
+        "decisionId": "DECISION-006",
+        "description": "Assign accountable data owners and business stewards for Customer, Contact, Account, KYC, and Digital Profile.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:180",
+          "quote": "Assign accountable data owners and business stewards for Customer, Contact, Account, KYC, and Digital Profile.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      },
+      {
+        "decisionId": "DECISION-007",
+        "description": "Define the eventual physical target only after semantic validation and STTM approval.",
+        "evidence": {
+          "sectionId": "SECTION-017",
+          "sectionTitle": "16. Open Decisions and Steward Actions",
+          "locator": "paragraph:181",
+          "quote": "Define the eventual physical target only after semantic validation and STTM approval.",
+          "extractionMethod": "DECISION_LIST"
+        }
+      }
+    ],
+    "approvalRequirements": [
+      {
+        "role": "Business owner",
+        "accountability": "Approve scope and customer outcomes.",
+        "status": "Pending",
+        "evidence": {
+          "sectionId": "SECTION-018",
+          "sectionTitle": "17. Approval",
+          "locator": "table:3/row:2",
+          "quote": "Business owner | Approve scope and customer outcomes. | Pending",
+          "extractionMethod": "APPROVAL_TABLE"
+        }
+      },
+      {
+        "role": "Data governance lead",
+        "accountability": "Approve glossary alignment and ownership.",
+        "status": "Pending",
+        "evidence": {
+          "sectionId": "SECTION-018",
+          "sectionTitle": "17. Approval",
+          "locator": "table:3/row:3",
+          "quote": "Data governance lead | Approve glossary alignment and ownership. | Pending",
+          "extractionMethod": "APPROVAL_TABLE"
+        }
+      },
+      {
+        "role": "Solution architect",
+        "accountability": "Approve workflow, evidence boundaries, and STTM handoff.",
+        "status": "Pending",
+        "evidence": {
+          "sectionId": "SECTION-018",
+          "sectionTitle": "17. Approval",
+          "locator": "table:3/row:4",
+          "quote": "Solution architect | Approve workflow, evidence boundaries, and STTM handoff. | Pending",
+          "extractionMethod": "APPROVAL_TABLE"
+        }
+      },
+      {
+        "role": "Data engineering lead",
+        "accountability": "Validate observed Databricks source metadata.",
+        "status": "Pending",
+        "evidence": {
+          "sectionId": "SECTION-018",
+          "sectionTitle": "17. Approval",
+          "locator": "table:3/row:5",
+          "quote": "Data engineering lead | Validate observed Databricks source metadata. | Pending",
+          "extractionMethod": "APPROVAL_TABLE"
+        }
+      },
+      {
+        "role": "Information security",
+        "accountability": "Approve access, privacy, and audit controls.",
+        "status": "Pending",
+        "evidence": {
+          "sectionId": "SECTION-018",
+          "sectionTitle": "17. Approval",
+          "locator": "table:3/row:6",
+          "quote": "Information security | Approve access, privacy, and audit controls. | Pending",
+          "extractionMethod": "APPROVAL_TABLE"
+        }
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "checkedEvidenceCount": 174,
+      "sourceIntegritySha256": "7a23ba846e8d0fd9d791f670ad5f390cc00b49f5bd44aa85ba27aa6850e3506a"
+    }
+  }
+}

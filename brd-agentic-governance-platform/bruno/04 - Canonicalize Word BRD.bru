@@ -1,0 +1,23 @@
+meta {
+  name: 04 - Canonicalize Word BRD
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/brd/documents/canonicalize
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(../samples/Customer360_Business_Requirements_Document.docx)
+  workflowId: {{workflowId}}
+}
+
+script:post-response {
+  const response = res.getBody();
+  if (response && response.artifact && response.artifact.artifact) {
+    bru.setEnvVar("documentId", response.artifact.artifact.documentId);
+  }
+}

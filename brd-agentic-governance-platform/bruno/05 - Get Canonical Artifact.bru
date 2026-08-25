@@ -1,0 +1,11 @@
+meta {
+  name: 05 - Get Canonical Artifact
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/brd/documents/{{documentId}}/canonical
+  body: none
+  auth: none
+}

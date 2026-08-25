@@ -1,0 +1,907 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://governance.de/schema/canonical-brd/1.0.0",
+  "title": "Enterprise Deterministic Canonical BRD Specification",
+  "description": "Evidence-backed, source-verifiable BRD artifact without reports or success metrics.",
+  "type": "object",
+  "properties": {
+    "artifact": {
+      "$ref": "#/$defs/artifactMetadata"
+    },
+    "document": {
+      "$ref": "#/$defs/documentMetadata"
+    },
+    "extraction": {
+      "$ref": "#/$defs/extractionProvenance"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sectionInventory"
+      }
+    },
+    "businessObjectives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/objective"
+      }
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "sourceSystems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceSystem"
+      }
+    },
+    "sourceDatasets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceDataset"
+      }
+    },
+    "businessEntities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/businessEntity"
+      }
+    },
+    "businessRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/businessRequirement"
+      }
+    },
+    "businessRules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/businessRule"
+      }
+    },
+    "dataQualityRules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataQualityRule"
+      }
+    },
+    "businessTermCandidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/businessTermCandidate"
+      }
+    },
+    "governanceRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/governanceRequirement"
+      }
+    },
+    "securityRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/securityRequirement"
+      }
+    },
+    "nonfunctionalRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonfunctionalRequirement"
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/acceptanceCriterion"
+      }
+    },
+    "openDecisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/openDecision"
+      }
+    },
+    "approvalRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/approvalRequirement"
+      }
+    },
+    "validation": {
+      "$ref": "#/$defs/validationSummary"
+    }
+  },
+  "required": [
+    "artifact",
+    "document",
+    "extraction",
+    "sections",
+    "businessObjectives",
+    "scope",
+    "sourceSystems",
+    "sourceDatasets",
+    "businessEntities",
+    "businessRequirements",
+    "businessRules",
+    "dataQualityRules",
+    "businessTermCandidates",
+    "governanceRequirements",
+    "securityRequirements",
+    "nonfunctionalRequirements",
+    "acceptanceCriteria",
+    "openDecisions",
+    "approvalRequirements",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "sectionId": {
+          "type": "string"
+        },
+        "sectionTitle": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "extractionMethod": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sectionId",
+        "sectionTitle",
+        "locator",
+        "quote",
+        "extractionMethod"
+      ],
+      "additionalProperties": false
+    },
+    "artifactMetadata": {
+      "type": "object",
+      "properties": {
+        "documentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workflowId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "artifactType": {
+          "const": "BRD_CANONICAL_SPECIFICATION"
+        },
+        "schemaVersion": {
+          "type": "string"
+        },
+        "artifactVersion": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "EXTRACTED",
+            "SEALED",
+            "QUARANTINED"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "documentId",
+        "workflowId",
+        "artifactType",
+        "schemaVersion",
+        "artifactVersion",
+        "status",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "documentMetadata": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "documentReference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "businessUnit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "documentDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "businessOwner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "platformScope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "required": [
+        "filename",
+        "mediaType",
+        "sourceSha256",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "extractionProvenance": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "const": "DETERMINISTIC_SECTION_PARSER"
+        },
+        "parser": {
+          "type": "string"
+        },
+        "parserVersion": {
+          "type": "string"
+        },
+        "llmUsed": {
+          "const": false
+        },
+        "inventedMetadataAllowed": {
+          "const": false
+        },
+        "extractedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supportedFormats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "strategy",
+        "parser",
+        "parserVersion",
+        "llmUsed",
+        "inventedMetadataAllowed",
+        "extractedAt",
+        "supportedFormats"
+      ],
+      "additionalProperties": false
+    },
+    "sectionInventory": {
+      "type": "object",
+      "properties": {
+        "sectionId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "normalizedTitle": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blockCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tableRowCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "sectionId",
+        "title",
+        "normalizedTitle",
+        "ordinal",
+        "blockCount",
+        "tableRowCount"
+      ],
+      "additionalProperties": false
+    },
+    "objective": {
+      "type": "object",
+      "properties": {
+        "objectiveId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "objectiveId",
+        "description",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "scopeItem": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "description",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "included": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scopeItem"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scopeItem"
+          }
+        }
+      },
+      "required": [
+        "included",
+        "excluded"
+      ],
+      "additionalProperties": false
+    },
+    "sourceSystem": {
+      "type": "object",
+      "properties": {
+        "systemId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "systemId",
+        "name",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "sourceDataset": {
+      "type": "object",
+      "properties": {
+        "datasetId": {
+          "type": "string"
+        },
+        "catalog": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "table": {
+          "type": "string"
+        },
+        "qualifiedName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceSystem": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "businessMeaning": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "datasetId",
+        "table",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "businessAttribute": {
+      "type": "object",
+      "properties": {
+        "attributeId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "entityName": {
+          "type": "string"
+        },
+        "dataType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "criticality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "classification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "attributeId",
+        "name",
+        "entityName",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "businessEntity": {
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/businessAttribute"
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "entityId",
+        "name",
+        "attributes",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "businessRequirement": {
+      "type": "object",
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^FR-[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "requirementId",
+        "title",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "businessRule": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^BR-[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relatedEntity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "ruleId",
+        "title",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "dataQualityRule": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^DQ-[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relatedAttribute": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ruleType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "severity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "ruleId",
+        "title",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "businessTermCandidate": {
+      "type": "object",
+      "properties": {
+        "candidateId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "conceptType": {
+          "enum": [
+            "BUSINESS_ENTITY",
+            "BUSINESS_ATTRIBUTE"
+          ]
+        },
+        "relatedEntity": {
+          "type": "string"
+        },
+        "glossaryStatus": {
+          "const": "UNVALIDATED"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "candidateId",
+        "name",
+        "conceptType",
+        "relatedEntity",
+        "glossaryStatus",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "governanceRequirement": {
+      "type": "object",
+      "properties": {
+        "requirementId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "requirementId",
+        "description",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "securityRequirement": {
+      "type": "object",
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^SEC-[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "requirementId",
+        "title",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "nonfunctionalRequirement": {
+      "type": "object",
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "pattern": "^NFR-[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "requirementId",
+        "title",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "acceptanceCriterion": {
+      "type": "object",
+      "properties": {
+        "criterionId": {
+          "type": "string",
+          "pattern": "^AC-[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "criterionId",
+        "title",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "openDecision": {
+      "type": "object",
+      "properties": {
+        "decisionId": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "decisionId",
+        "description",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "approvalRequirement": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "accountability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "role",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "validationSummary": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checkedEvidenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceIntegritySha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "valid",
+        "errors",
+        "warnings",
+        "checkedEvidenceCount",
+        "sourceIntegritySha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

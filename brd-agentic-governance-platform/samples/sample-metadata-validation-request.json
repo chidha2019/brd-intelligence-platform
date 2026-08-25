@@ -1,0 +1,653 @@
+{
+  "documentId": "22222222-2222-4222-8222-222222222222",
+  "workflowId": "11111111-1111-4111-8111-111111111111",
+  "artifactVersion": "CANONICAL-1.0",
+  "artifactSeal": "9a6fdd3bcb0455539afbb3785ff7ada39a03417801ff181b1b2270a0697fcdbd",
+  "requestedWorkflowStage": "METADATA_VALIDATION",
+  "observedSourceDatasets": [
+    {
+      "datasetId": "DATASET-001",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "core_customer",
+      "qualifiedName": "customer360_demo.bronze.core_customer",
+      "sourceSystem": "Core Banking",
+      "businessMeaning": "Customer identity and primary profile.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:2",
+        "quote": "core_customer | Core Banking | Customer identity and primary profile.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-002",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "core_account",
+      "qualifiedName": "customer360_demo.bronze.core_account",
+      "sourceSystem": "Core Banking",
+      "businessMeaning": "Core account relationships.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:3",
+        "quote": "core_account | Core Banking | Core account relationships.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-003",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "core_branch",
+      "qualifiedName": "customer360_demo.bronze.core_branch",
+      "sourceSystem": "Core Banking",
+      "businessMeaning": "Branch reference and servicing context.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:4",
+        "quote": "core_branch | Core Banking | Branch reference and servicing context.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-004",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "salesforce_contact",
+      "qualifiedName": "customer360_demo.bronze.salesforce_contact",
+      "sourceSystem": "Salesforce CRM",
+      "businessMeaning": "CRM contact and customer interaction context.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:5",
+        "quote": "salesforce_contact | Salesforce CRM | CRM contact and customer interaction context.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-005",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "card_account",
+      "qualifiedName": "customer360_demo.bronze.card_account",
+      "sourceSystem": "Card Platform",
+      "businessMeaning": "Credit card account context.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:6",
+        "quote": "card_account | Card Platform | Credit card account context.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-006",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "cardholder_relationship",
+      "qualifiedName": "customer360_demo.bronze.cardholder_relationship",
+      "sourceSystem": "Card Platform",
+      "businessMeaning": "Customer-to-cardholder associations.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:7",
+        "quote": "cardholder_relationship | Card Platform | Customer-to-cardholder associations.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-007",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "loan_account",
+      "qualifiedName": "customer360_demo.bronze.loan_account",
+      "sourceSystem": "Loan Platform",
+      "businessMeaning": "Loan account context.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:8",
+        "quote": "loan_account | Loan Platform | Loan account context.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-008",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "loan_borrower_relationship",
+      "qualifiedName": "customer360_demo.bronze.loan_borrower_relationship",
+      "sourceSystem": "Loan Platform",
+      "businessMeaning": "Customer-to-borrower associations.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:9",
+        "quote": "loan_borrower_relationship | Loan Platform | Customer-to-borrower associations.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-009",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "kyc_record",
+      "qualifiedName": "customer360_demo.bronze.kyc_record",
+      "sourceSystem": "KYC Platform",
+      "businessMeaning": "Identity verification and compliance evidence.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:10",
+        "quote": "kyc_record | KYC Platform | Identity verification and compliance evidence.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-010",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "internet_profile_event",
+      "qualifiedName": "customer360_demo.bronze.internet_profile_event",
+      "sourceSystem": "Internet Banking",
+      "businessMeaning": "Online profile and channel activity.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:11",
+        "quote": "internet_profile_event | Internet Banking | Online profile and channel activity.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    },
+    {
+      "datasetId": "DATASET-011",
+      "catalog": "customer360_demo",
+      "schema": "bronze",
+      "table": "mobile_profile_event",
+      "qualifiedName": "customer360_demo.bronze.mobile_profile_event",
+      "sourceSystem": "Mobile Banking",
+      "businessMeaning": "Mobile profile and channel activity.",
+      "evidence": {
+        "sectionId": "SECTION-006",
+        "sectionTitle": "5. Existing Source Datasets",
+        "locator": "table:2/row:12",
+        "quote": "mobile_profile_event | Mobile Banking | Mobile profile and channel activity.",
+        "extractionMethod": "TABLE_ROW"
+      }
+    }
+  ],
+  "businessEntities": [
+    {
+      "entityId": "ENTITY-001",
+      "name": "Customer",
+      "description": "A unique real-world person or organization with a banking relationship.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-001-ATTR-001",
+          "name": "Customer Identifier",
+          "entityName": "Customer",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:37",
+            "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-001-ATTR-002",
+          "name": "Full Name",
+          "entityName": "Customer",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:37",
+            "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-001-ATTR-003",
+          "name": "Date of Birth",
+          "entityName": "Customer",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:37",
+            "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-001-ATTR-004",
+          "name": "Customer Status",
+          "entityName": "Customer",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:37",
+            "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-001-ATTR-005",
+          "name": "Customer Segment",
+          "entityName": "Customer",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:37",
+            "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-001-ATTR-006",
+          "name": "Risk Rating",
+          "entityName": "Customer",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:37",
+            "quote": "Required business attributes: Customer Identifier, Full Name, Date of Birth, Customer Status, Customer Segment, Risk Rating.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:35",
+        "quote": "Customer",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-002",
+      "name": "Contact",
+      "description": "A governed communication channel associated with a customer.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-002-ATTR-001",
+          "name": "Email Address",
+          "entityName": "Contact",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:40",
+            "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-002-ATTR-002",
+          "name": "Mobile Number",
+          "entityName": "Contact",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:40",
+            "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-002-ATTR-003",
+          "name": "Preferred Contact Channel",
+          "entityName": "Contact",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:40",
+            "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-002-ATTR-004",
+          "name": "Consent Status",
+          "entityName": "Contact",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:40",
+            "quote": "Required business attributes: Email Address, Mobile Number, Preferred Contact Channel, Consent Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:38",
+        "quote": "Contact",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-003",
+      "name": "Account",
+      "description": "A financial account linked to an identified customer.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-003-ATTR-001",
+          "name": "Account Identifier",
+          "entityName": "Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:43",
+            "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-003-ATTR-002",
+          "name": "Account Type",
+          "entityName": "Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:43",
+            "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-003-ATTR-003",
+          "name": "Account Status",
+          "entityName": "Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:43",
+            "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-003-ATTR-004",
+          "name": "Relationship Type",
+          "entityName": "Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:43",
+            "quote": "Required business attributes: Account Identifier, Account Type, Account Status, Relationship Type.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:41",
+        "quote": "Account",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-004",
+      "name": "Card Account",
+      "description": "A credit card account and its associated cardholder relationship.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-004-ATTR-001",
+          "name": "Card Account Identifier",
+          "entityName": "Card Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:46",
+            "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-004-ATTR-002",
+          "name": "Cardholder Role",
+          "entityName": "Card Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:46",
+            "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-004-ATTR-003",
+          "name": "Card Account Status",
+          "entityName": "Card Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:46",
+            "quote": "Required business attributes: Card Account Identifier, Cardholder Role, Card Account Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:44",
+        "quote": "Card Account",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-005",
+      "name": "Loan Account",
+      "description": "A lending facility and its associated borrower relationship.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-005-ATTR-001",
+          "name": "Loan Account Identifier",
+          "entityName": "Loan Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:49",
+            "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-005-ATTR-002",
+          "name": "Borrower Role",
+          "entityName": "Loan Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:49",
+            "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-005-ATTR-003",
+          "name": "Loan Account Status",
+          "entityName": "Loan Account",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:49",
+            "quote": "Required business attributes: Loan Account Identifier, Borrower Role, Loan Account Status.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:47",
+        "quote": "Loan Account",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-006",
+      "name": "Branch",
+      "description": "A servicing branch associated with a customer or account relationship.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-006-ATTR-001",
+          "name": "Branch Identifier",
+          "entityName": "Branch",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:52",
+            "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-006-ATTR-002",
+          "name": "Branch Name",
+          "entityName": "Branch",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:52",
+            "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-006-ATTR-003",
+          "name": "Servicing Region",
+          "entityName": "Branch",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:52",
+            "quote": "Required business attributes: Branch Identifier, Branch Name, Servicing Region.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:50",
+        "quote": "Branch",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-007",
+      "name": "KYC Record",
+      "description": "A customer due-diligence and identity-verification record.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-007-ATTR-001",
+          "name": "KYC Status",
+          "entityName": "KYC Record",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:55",
+            "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-007-ATTR-002",
+          "name": "Verification Date",
+          "entityName": "KYC Record",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:55",
+            "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-007-ATTR-003",
+          "name": "Risk Classification",
+          "entityName": "KYC Record",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:55",
+            "quote": "Required business attributes: KYC Status, Verification Date, Risk Classification.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:53",
+        "quote": "KYC Record",
+        "extractionMethod": "SUBHEADING"
+      }
+    },
+    {
+      "entityId": "ENTITY-008",
+      "name": "Digital Profile",
+      "description": "A customer profile or activity indicator from an online or mobile channel.",
+      "attributes": [
+        {
+          "attributeId": "ENTITY-008-ATTR-001",
+          "name": "Digital Channel",
+          "entityName": "Digital Profile",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:58",
+            "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-008-ATTR-002",
+          "name": "Profile Status",
+          "entityName": "Digital Profile",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:58",
+            "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        },
+        {
+          "attributeId": "ENTITY-008-ATTR-003",
+          "name": "Last Activity Date",
+          "entityName": "Digital Profile",
+          "evidence": {
+            "sectionId": "SECTION-007",
+            "sectionTitle": "6. Business Entities and Attributes",
+            "locator": "paragraph:58",
+            "quote": "Required business attributes: Digital Channel, Profile Status, Last Activity Date.",
+            "extractionMethod": "ATTRIBUTE_LIST"
+          }
+        }
+      ],
+      "evidence": {
+        "sectionId": "SECTION-007",
+        "sectionTitle": "6. Business Entities and Attributes",
+        "locator": "paragraph:56",
+        "quote": "Digital Profile",
+        "extractionMethod": "SUBHEADING"
+      }
+    }
+  ],
+  "executionRules": {
+    "readOnly": true,
+    "createTargetTables": false,
+    "inventSourceColumns": false,
+    "advanceWorkflowStage": false
+  }
+}
